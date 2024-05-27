@@ -1,6 +1,7 @@
 <template>
   <link href='https://fonts.googleapis.com/css?family=Great Vibes' rel='stylesheet'>
   <nav class="navbar">
+    <div class="navbar-logo"><router-link class="logo" to="/"><img class="logo" src="../assets/logo.svg"></router-link></div>
     <div class="navbar-brand"><router-link to="/">Cabinet Jager</router-link></div>
     <div class="navbar-menu">
       <ul>
@@ -35,7 +36,13 @@ export default {
 a {
   color: black;
 }
+
+.logo {
+  height: inherit;
+}
+
 .navbar {
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -45,10 +52,20 @@ a {
   box-sizing: border-box;
 }
 
+.navbar-logo {
+  height: 45px;
+  margin-right: 5px;
+}
+
 .navbar-brand {
   font-family: 'Great Vibes';
   font-size: 30px;
-  margin-right: auto; /* Pour pousser les boutons à gauche */
+  margin-right: auto;
+  width: 180px;
+}
+
+.navbar-menu {
+  width: 100vw;
 }
 
 .navbar-menu ul {
@@ -70,6 +87,7 @@ a {
 
 .navbar-right {
   margin-left: auto; /* Pour aligner "Me contacter" à droite */
+  width: 150px;
 }
 
 .navbar-menu ul li a::after {
