@@ -1,17 +1,17 @@
 <template>
   <link href='https://fonts.googleapis.com/css?family=Great Vibes' rel='stylesheet'>
   <nav class="navbar">
-    <div class="navbar-logo"><router-link class="logo" to="/"><img class="logo" src="../assets/logo.svg"></router-link></div>
+    <div class="navbar-logo"><router-link class="logo" to="/"><img class="logo" src="/assets/logo.svg"></router-link></div>
     <div class="navbar-brand"><router-link to="/">Cabinet Jager</router-link></div>
     <div class="navbar-menu">
       <ul>
         <li><router-link to="/">Le cabinet</router-link></li>
-        <li><router-link to="/competences">Compétences</router-link></li>
+        <li><router-link to="/abilities">Compétences</router-link></li>
         <li><router-link to="/articles">Articles</router-link></li>
       </ul>
     </div>
     <div class="navbar-right">
-      <router-link to="/contact">Me contacter</router-link>
+      <router-link to="/contact">Contact</router-link>
     </div>
     <div class="burger-menu" @click="toggleMenu">
       <span></span>
@@ -20,6 +20,9 @@
     </div>
   </nav>
 </template>
+
+<!-- EN BEIGE -->
+<!-- Font:  -->
 
 <script lang="ts">
 export default {
@@ -65,7 +68,8 @@ a {
 }
 
 .navbar-menu {
-  width: 100vw;
+  display: flex;
+  justify-content: center;
 }
 
 .navbar-menu ul {
@@ -126,7 +130,6 @@ a {
   .navbar-menu ul {
     display: none; /* Masquer la liste de navigation par défaut sur les appareils mobiles */
     position: absolute;
-    top: 100%;
     left: 0;
     width: 100%;
     background-color: #ffffff;

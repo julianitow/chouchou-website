@@ -1,9 +1,20 @@
 <!-- src/views/Home.vue -->
 <template>
-  <div class="home">
-    <div class="picture-container">
+  <div id="header">
+    <header class="header">
+      <img src="/assets/logo.svg" alt="Cabinet Jager Logo" class="logo" />
+      <h1 class="title">C A B I N E T &nbsp; J A G E R</h1>
+      <p class="subtitle">AVOCAT AU BARREAU DE PARIS</p>
+      <p class="location">PARIS • FRANCE</p>
+      <span class="caret">
+        <img src="/assets/icons/caret-down.svg" alt="Caret down" class="caret-down" />
+      </span>
+    </header>
+  </div>
+  <main id="home">
+    <!--<div class="picture-container">
       <div class="picture">PHOTO</div>
-    </div>
+    </div> -->
     <div class="columns">
       <div class="overlay"></div>
       <div class="column left">
@@ -20,7 +31,7 @@
           Forte de ses expériences au sein de cabinets d’avocats renommés, elle a développé une pratique solide du droit pénal et du droit routier.</p>
       </div>
     </div>
-  </div>
+  </main>
 </template>
 
 <script>
@@ -31,7 +42,62 @@ export default {
 
 <style scoped>
 
-.overlay {
+#header {
+  text-align: center;
+  background-color: #000;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#home {
+  width: 100%;
+  height: 800px; /* Définir une hauteur spécifique */
+  box-sizing: border-box;
+  padding: 20px;
+  background-color: #fff;
+  color: #000;
+}
+
+.caret {
+  position: fixed;
+  bottom: 0;
+}
+
+.caret-down {
+  width: 30px;
+}
+
+.header {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.logo {
+  width: 150px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 36px;
+  letter-spacing: 0.2em;
+  margin: 0;
+}
+
+.subtitle, .location {
+  font-family: 'Arial', sans-serif;
+  font-size: 14px;
+  margin: 5px 0;
+  letter-spacing: 0.1em;
+  color: whitesmoke;
+}
+
+/*.overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -39,23 +105,12 @@ export default {
   height: 100%;
   z-index: 0;
   background: rgba(255, 255, 255, 0.6)
-}
+}*/
 
 p {
   text-align: center;
   z-index: 2;
   color: black;
-}
-
-.home {
-  display: flex;
-  flex-wrap: wrap;
-  height: calc(100vh - 70px); /* Adjust based on your navbar height */
-  box-sizing: border-box;
-  padding: 20px;
-  background: url('../assets/img/home-background-croped.jpg');
-  background-size: cover;
-  overflow: hidden;
 }
 
 .picture-container {
@@ -65,11 +120,10 @@ p {
   justify-content: center;
   align-items: center;
   margin-bottom: 20px;
-  position: absolute;
   top: 15vh;
 }
 
-.picture {
+/*.picture {
   width: 200px;
   height: 250px;
   border-radius: 50%;
@@ -77,12 +131,13 @@ p {
   display: flex;
   justify-content: center;
   align-items: center;
-}
+}*/
 
 .columns {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
+  height: 500px;
 }
 
 .column {

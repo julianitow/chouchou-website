@@ -2,17 +2,25 @@
 <template>
   <div id="app">
     <Navbar />
-    <router-view></router-view>
+    <Home /> 
+    <Abilities />
+    <Footer />
   </div>
 </template>
 
 <script>
 import Navbar from './components/Navbar.vue';
+import Abilities from './views/Abilities.vue';
+import Home from './views/Home.vue';
+import Footer from './views/Footer.vue';
 
 export default {
   name: 'App',
   components: {
     Navbar,
+    Home,
+    Abilities,
+    Footer,
   },
 };
 </script>
