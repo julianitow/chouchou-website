@@ -1,15 +1,13 @@
 <!-- src/views/Home.vue -->
 <template>
-    <div id="abilities">
-      <div class="section-title">
-        <a class="big-title">Mes Compétences</a>
-      </div>
-      <div class="columns">
-        <div class="overlay"></div>
-        <div class="top">
-          <a class="title">
-            Droit routier
-          </a>
+  <div id="abilities">
+    <div class="section-title">
+      <h1 class="big-title">Mes Compétences</h1>
+    </div>
+    <div class="top-container">
+      <div class="top">
+        <h2 class="section-title title">Droit routier</h2>
+        <div class="content right-aligned">
           <p>
             Dans le domaine particulier du droit routier, où chaque virage peut réserver son lot de surprises juridiques, il est essentiel de s'appuyer sur des professionnels pour assurer une défense solide et efficace.
           </p>
@@ -22,20 +20,22 @@
           <p>
             Bénéficiant d’une formation d’excellence, Maître JAGER met à profit ses compétences et son expérience pour élaborer des stratégies de défense adaptées aux spécificités de chaque dossier afin d’accompagner au mieux ses clients, et ce, avec la détermination, le professionnalisme et l’humanité qui la caractérisent.
           </p>
-          <br>
           <p>
             Consciente des enjeux auxquels sont confrontés ses clients, elle attache une grande importance à la relation de confiance qu’elle établit avec ces derniers en prenant le temps d'écouter attentivement leurs préoccupations et de comprendre les tenants et aboutissants de leur affaire, afin de leur offrir un accompagnement personnalisé et des conseils juridiques éclairés.
           </p>
           <p> 
             Qu’il s’agisse d’excès de vitesse, de conduite sous l’empire d’un état alcoolique/sous ivresse manifeste ou après avoir fait usage de stupéfiants, d'utilisation du téléphone au volant, de non-respect de l’arrêt imposé par un feu rouge ou un stop, d’accident routier, de suspension ou de perte totale des points du permis de conduire etc., Maître JAGER intervient à chaque étape de votre dossier pour vous soutenir et défendre vos droits.
+          </p>
           <p>
             Le Cabinet propose ainsi une gamme complète de services en droit routier, couvrant tous les aspects de la défense des conducteurs, tant sur le plan pénal, en assistant ou représentant les auteurs comme les victimes d’infractions routières, que sur le plan administratif, dans le cadre d’invalidation ou de suspension administrative du permis de conduire, ou encore de demande de restitution de points.
           </p>
-          </p>
         </div>
-        <div class="divider"></div>
-        <div class="bottom">
-          <a class="title">Droit Pénal</a>
+      </div>
+    </div>
+    <div class="bottom-container">
+      <div class="bottom">
+        <h2 class="section-title title">Droit Pénal</h2>
+        <div class="content left-aligned">
           <p>
             Le droit pénal est une branche essentielle du système juridique chargée de définir les infractions (contraventions, délits et crimes) et de déterminer les peines qui en découlent. 
           </p>
@@ -60,6 +60,7 @@
         </div>
       </div>
     </div>
+  </div>
 </template>
 
 <script>
@@ -69,18 +70,88 @@ export default {
 </script>
 
 <style scoped>
-
 #abilities {
-  
 }
 
-.top {
-  background-color: #C4C4C7;
+.big-title {
+  font-family: 'Saudagar';
+  font-size: 36px;
+  margin: 0;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
-.bottom {
-  background-color: #FFFFFF;
+.title {
+  font-family: 'Saudagar';
+  font-size: 36px;
+  margin: 0;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
+.section-title {
+  margin-top: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.content {
+  font-family: 'Open Sans', sans-serif;
+  padding: 50px;
+  text-align: justify;
+  line-height: 1.6;
+  color: #495057;
+}
+
+.right-aligned {
+  text-align: justify;
+  margin-left: 100px;
+  width: 80%; /* Adjust this value to control the width of the content */
+}
+
+.left-aligned {
+  text-align: justify;
+  margin-right: 100px; /* Adjust this value to fine-tune the centering */
+  width: 80%; /* Adjust this value to control the width of the content */
+}
+
+.top-container, .bottom-container {
+  width: 100%;
+}
+
+.top-container {
+  background-color: #f8f9fa;
+}
+
+.bottom-container {
+  background-color: #ffffff;
+}
+
+.top, .bottom {
+  align-items: center;
+  padding: 40px;
+}
+
+a.section-title {
+  display: block;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #007bff;
+  transition: color 0.3s;
+}
+
+a.section-title:hover {
+  color: #0056b3;
+}
+
+p {
+  margin: 0 0 20px 0;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: #dee2e6;
+  margin: 20px 0;
+}
 </style>
-  

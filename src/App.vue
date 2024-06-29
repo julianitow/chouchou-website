@@ -26,6 +26,11 @@ export default {
 </script>
 
 <style>
+@font-face {
+  font-family: 'Saudagar';
+  src: url('/assets/fonts/Saudagar.ttf');
+}
+
 body {
   margin: 0;
   font-family: Avenir, Helvetica, Arial, sans-serif;

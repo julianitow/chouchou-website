@@ -4,8 +4,8 @@
     <header class="header">
       <img src="/assets/logo.svg" alt="Cabinet Jager Logo" class="logo" />
       <h1 class="title">C A B I N E T &nbsp; J A G E R</h1>
-      <p class="subtitle">AVOCAT AU BARREAU DE PARIS</p>
-      <p class="location">PARIS • FRANCE</p>
+      <p class="subtitle">- AVOCAT AU BARREAU DE PARIS -</p>
+      <p class="location">- PARIS • FRANCE -</p>
       <span class="caret">
         <img src="/assets/icons/caret-down.svg" alt="Caret down" class="caret-down" />
       </span>
@@ -15,6 +15,7 @@
     <!--<div class="picture-container">
       <div class="picture">PHOTO</div>
     </div> -->
+    <h1 class="title">LE CABINET</h1>
     <div class="columns">
       <div class="overlay"></div>
       <div class="column left">
@@ -44,7 +45,7 @@ export default {
 
 #header {
   text-align: center;
-  background-color: #000;
+  background-color: #000000;
   color: #fff;
   min-height: 100vh;
   display: flex;
@@ -80,21 +81,26 @@ export default {
 .logo {
   width: 150px;
   margin-bottom: 20px;
+  stroke: black;
+  stroke-width: 2px;
 }
 
 .title {
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 36px;
-  letter-spacing: 0.2em;
+  font-family: 'Saudagar';
+  font-size: 65px;
+  letter-spacing: 0.1em;
   margin: 0;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
 .subtitle, .location {
   font-family: 'Arial', sans-serif;
-  font-size: 14px;
+  font-size: 18px;
   margin: 5px 0;
   letter-spacing: 0.1em;
   color: whitesmoke;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  font-weight: 300;
 }
 
 /*.overlay {
@@ -109,7 +115,6 @@ export default {
 
 p {
   text-align: center;
-  z-index: 2;
   color: black;
 }
 

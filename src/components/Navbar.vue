@@ -6,7 +6,7 @@
     <div class="navbar-menu">
       <ul>
         <li><router-link to="/">Le cabinet</router-link></li>
-        <li><router-link to="/abilities">Compétences</router-link></li>
+        <li><a href="#abilities" @clic.preventk="scrollTo('abilities')">Compétences</a></li>
         <li><router-link to="/articles">Articles</router-link></li>
       </ul>
     </div>
@@ -30,6 +30,15 @@ export default {
     toggleMenu() {
       const navbarMenu = document.querySelector('.navbar-menu ul');
       navbarMenu.classList.toggle('show');
+    },
+    scrollTo(section) {
+      const element = document.getElementById(section);
+      if (element) {
+        window.scrollTo({
+          top: element.offsetTop,
+          behavior: 'smooth'
+        });
+      }
     }
   }
 };
@@ -45,6 +54,7 @@ a {
 }
 
 .navbar {
+  position: fixed;
   z-index: 2;
   display: flex;
   justify-content: space-between;
@@ -61,11 +71,21 @@ a {
 }
 
 .navbar-brand {
+  font-family: 'Saudagar', Times, serif;
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  margin-right: auto;
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  width: 180px;
+  font-weight: 500;
+}
+
+/*.navbar-brand {
   font-family: 'Great Vibes';
   font-size: 30px;
   margin-right: auto;
   width: 180px;
-}
+}*/
 
 .navbar-menu {
   display: flex;
