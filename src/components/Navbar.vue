@@ -45,15 +45,6 @@ export default {
       const navbarMenu = document.querySelector('.navbar-menu ul');
       navbarMenu.classList.toggle('show');
     },
-    scrollTo(section) {
-      const element = document.getElementById(section);
-      if (element) {
-        window.scrollTo({
-          top: element.offsetTop,
-          behavior: 'smooth'
-        });
-      }
-    }
   }
 };
 </script>

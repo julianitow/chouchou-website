@@ -6,33 +6,11 @@
       <h1 class="title">C A B I N E T &nbsp; J A G E R</h1>
       <p class="subtitle">- AVOCAT AU BARREAU DE PARIS -</p>
       <p class="location">- PARIS • FRANCE -</p>
-      <span class="caret">
+      <span class="caret" @click.prevent="scrollTo('abilities')">
         <img src="/assets/icons/caret-down.svg" alt="Caret down" class="caret-down" />
       </span>
     </header>
   </div>
-  <main id="home">
-    <!--<div class="picture-container">
-      <div class="picture">PHOTO</div>
-    </div> -->
-    <h1 class="title">LE CABINET</h1>
-    <div class="columns">
-      <div class="overlay"></div>
-      <div class="column left">
-        <p class="left-presentation">
-          Maître Cyriel JAGER, Avocate au Barreau de PARIS, intervient à tous les stades de la procédure pénale et administrative dans toute la France afin de vous assister ou vous représenter devant les différentes juridictions.
-          Titulaire d’une licence ainsi que d’un Master I « Carrière judiciaire et sciences criminelles » obtenus à l’Université PARIS II - Panthéon Assas, Maître JAGER est également diplômée d’un Master II « Droit pénal fondamental et pratique du Droit pénal » de l’Université Paris-Saclay.
-        </p>
-      </div>
-      <div class="divider"></div>
-      <div class="column right">
-        <p class="right-presentation">
-          Elle obtient également le Certificat d’Aptitude à la Profession d’Avocat au sein de la Haute École des Avocats Conseil (HEDAC), avec mention Bien dans le module approfondi de pratique professionnelle (MAAP) « Défense pénale et pénale des affaires ».
-          Maître JAGER a bénéficié de prestigieuses expériences professionnelles, notamment au sein de l’Agence Française Anti-corruption (AFA), auprès du parquet des mineurs (P4) du Tribunal judiciaire de PARIS ainsi que dans la section J2 de la JIRS-JUNALCO du parquet de PARIS, intervenant en matière de criminalité organisée financière.
-          Forte de ses expériences au sein de cabinets d’avocats renommés, elle a développé une pratique solide du droit pénal et du droit routier.</p>
-      </div>
-    </div>
-  </main>
 </template>
 
 <script>
@@ -42,6 +20,14 @@ export default {
 </script>
 
 <style scoped>
+.caret {
+  animation: bounce 2s ease infinite;
+}
+@keyframes bounce {
+	0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+	40% {transform: translateY(-30px);}
+	60% {transform: translateY(-15px);}
+}
 
 #header {
   text-align: center;
@@ -85,17 +71,6 @@ export default {
   stroke-width: 2px;
 }
 
-.title {
-  font-family: 'Saudagar';
-  font-size: 65px;
-  letter-spacing: 0.1em;
-  margin: 0;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-  background: -webkit-linear-gradient(#eee, #cfa959);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .subtitle, .location {
   font-family: 'Arial', sans-serif;
   font-size: 18px;
@@ -116,21 +91,6 @@ export default {
   background: rgba(255, 255, 255, 0.6)
 }*/
 
-p {
-  text-align: center;
-  color: black;
-}
-
-.picture-container {
-  width: 50%;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 20px;
-  top: 15vh;
-}
-
 /*.picture {
   width: 200px;
   height: 250px;
@@ -140,27 +100,6 @@ p {
   justify-content: center;
   align-items: center;
 }*/
-
-.columns {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  height: 500px;
-}
-
-.column {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-.left, .right {
-  flex-basis: 45%;
-}
 
 .divider {
   width: 1px; /* Largeur du trait */
