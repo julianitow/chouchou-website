@@ -5,6 +5,7 @@
     <Home /> 
     <Presentation />
     <Abilities />
+    <Contact />
     <Footer />
   </div>
 </template>
@@ -15,6 +16,7 @@ import Abilities from './views/Abilities.vue';
 import Home from './views/Home.vue';
 import Footer from './views/Footer.vue';
 import Presentation from './views/Presentation.vue';
+import Contact from './views/Contact.vue';
 
 export default {
   name: 'App',
@@ -23,7 +25,8 @@ export default {
     Home,
     Abilities,
     Footer,
-    Presentation
+    Presentation,
+    Contact,
   },
   methods: {
     scrollTo(section) {

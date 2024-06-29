@@ -11,7 +11,11 @@
       </ul>
     </div>
     <div class="navbar-right">
-      <router-link to="/contact">Contact</router-link>
+      <div class="navbar-menu">
+        <ul>
+          <li><a href="#contact">Contact</a></li>
+        </ul>  
+      </div>
     </div>
     <div class="burger-menu" @click="toggleMenu">
       <span></span>
@@ -20,9 +24,6 @@
     </div>
   </nav>
 </template>
-
-<!-- EN BEIGE -->
-<!-- Font:  -->
 
 <script lang="ts">
 export default {
@@ -103,13 +104,6 @@ a {
   font-weight: 500;
 }
 
-/*.navbar-brand {
-  font-family: 'Great Vibes';
-  font-size: 30px;
-  margin-right: auto;
-  width: 180px;
-}*/
-
 .navbar-menu {
   display: flex;
   justify-content: center;
@@ -150,11 +144,14 @@ a {
   transform: translateX(-50%); /* Centrer le trait */
 }
 
+.navbar.hidden .navbar-menu ul li a::after {
+  background-color: white;
+}
+
 /* Au survol, agrandissez le soulignement */
 .navbar-menu ul li a:hover::after {
   width: 100%;
 }
-
 
 .burger-menu {
   display: none; /* Masquer le bouton burger par défaut */
