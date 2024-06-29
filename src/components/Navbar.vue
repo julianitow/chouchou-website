@@ -2,7 +2,7 @@
   <link href='https://fonts.googleapis.com/css?family=Great Vibes' rel='stylesheet'>
   <nav class="navbar hidden">
     <div class="navbar-logo"><router-link class="logo" to="/"><img class="logo" src="/assets/logo.svg"></router-link></div>
-    <div class="navbar-brand"><router-link to="/">Cabinet Jager</router-link></div>
+    <div class="navbar-brand"><a href="#header">Cabinet Jager</a></div>
     <div class="navbar-menu">
       <ul>
         <li><a href="#presentation">Le Cabinet</a></li>
@@ -44,6 +44,7 @@ export default {
   methods: {
     toggleMenu() {
       const navbarMenu = document.querySelector('.navbar-menu ul');
+      if (!navbarMenu) return;
       navbarMenu.classList.toggle('show');
     },
   }

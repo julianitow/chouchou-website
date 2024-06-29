@@ -2,7 +2,7 @@
 <template>
   <div id="app">
     <Navbar />
-    <Home /> 
+    <Header /> 
     <Presentation />
     <Abilities />
     <Contact />
@@ -13,7 +13,7 @@
 <script>
 import Navbar from './components/Navbar.vue';
 import Abilities from './views/Abilities.vue';
-import Home from './views/Home.vue';
+import Header from './views/Header.vue';
 import Footer from './views/Footer.vue';
 import Presentation from './views/Presentation.vue';
 import Contact from './views/Contact.vue';
@@ -22,7 +22,7 @@ export default {
   name: 'App',
   components: {
     Navbar,
-    Home,
+    Header,
     Abilities,
     Footer,
     Presentation,
