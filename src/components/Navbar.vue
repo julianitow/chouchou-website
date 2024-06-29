@@ -108,7 +108,7 @@ a {
   letter-spacing: 0.1em;
   margin-right: auto;
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-  width: 180px;
+  width: 140px;
   font-weight: 500;
 }
 

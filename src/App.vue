@@ -31,6 +31,10 @@ export default {
   src: url('/assets/fonts/Saudagar.ttf');
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   font-family: Avenir, Helvetica, Arial, sans-serif;
