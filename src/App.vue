@@ -28,19 +28,6 @@ export default {
     Presentation,
     Contact,
   },
-  methods: {
-    scrollTo(section) {
-      const navbar = document.getElementsByClassName('navbar')[0];
-      console.log(navbar);
-      const element = document.getElementById(section);
-      if (element && navbar) {
-        window.scrollTo({
-          top: element.offsetTop + navbar.clientHeight,
-          behavior: 'smooth'
-        });
-      }
-    }
-  }
 };
 </script>
 

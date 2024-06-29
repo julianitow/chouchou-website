@@ -6,7 +6,7 @@
       <h1 class="title">C A B I N E T &nbsp; J A G E R</h1>
       <p class="subtitle">- AVOCAT AU BARREAU DE PARIS -</p>
       <p class="location">- PARIS • FRANCE -</p>
-      <span class="caret" @click.prevent="scrollTo('abilities')">
+      <span class="caret" @click="scrollTo('presentation')">
         <img src="/assets/icons/caret-down.svg" alt="Caret down" class="caret-down" />
       </span>
     </header>
@@ -16,12 +16,26 @@
 <script>
 export default {
   name: 'Header',
+  methods: {
+    scrollTo(section) {
+      const navbar = document.getElementsByClassName('navbar')[0];
+      console.log(navbar);
+      const element = document.getElementById(section);
+      if (element && navbar) {
+        window.scrollTo({
+          top: element.offsetTop,
+          behavior: 'smooth'
+        });
+      }
+    }
+  }
 };
 </script>
 
 <style scoped>
 .caret {
   animation: bounce 2s ease infinite;
+  cursor: pointer;
 }
 
 @keyframes bounce {
