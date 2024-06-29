@@ -91,6 +91,9 @@ export default {
   letter-spacing: 0.1em;
   margin: 0;
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  background: -webkit-linear-gradient(#eee, #cfa959);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .subtitle, .location {

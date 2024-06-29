@@ -1,11 +1,11 @@
 <template>
   <link href='https://fonts.googleapis.com/css?family=Great Vibes' rel='stylesheet'>
-  <nav class="navbar">
+  <nav class="navbar hidden">
     <div class="navbar-logo"><router-link class="logo" to="/"><img class="logo" src="/assets/logo.svg"></router-link></div>
     <div class="navbar-brand"><router-link to="/">Cabinet Jager</router-link></div>
     <div class="navbar-menu">
       <ul>
-        <li><router-link to="/">Le cabinet</router-link></li>
+        <li><a href="#home" @clic.preventk="scrollTo('home')">Le Cabinet</a></li>
         <li><a href="#abilities" @clic.preventk="scrollTo('abilities')">Compétences</a></li>
         <li><router-link to="/articles">Articles</router-link></li>
       </ul>
@@ -26,6 +26,20 @@
 
 <script lang="ts">
 export default {
+  mounted() {
+      document.addEventListener('scroll', () => {
+        const scrollPosition = window.scrollY;
+        const navbar = document.getElementsByClassName('navbar')[0];
+        if (!navbar) return;
+        if (scrollPosition > 100) {
+            navbar.classList.add('visible');
+            navbar.classList.remove('hidden');
+        } else {
+            navbar.classList.add('hidden');
+            navbar.classList.remove('visible');
+        }
+      });
+  },
   methods: {
     toggleMenu() {
       const navbarMenu = document.querySelector('.navbar-menu ul');
@@ -49,8 +63,27 @@ a {
   color: black;
 }
 
+.navbar.hidden a {
+  opacity: 1 !important;
+  color: white;
+}
+
+.navbar.visible a {
+  color: black; 
+}
+
 .logo {
   height: inherit;
+}
+
+.hidden {
+  transition: background-color 1s ease;
+  background-color: transparent;
+}
+
+.visible{
+  transition: background-color 1s ease;
+  background-color: whitesmoke;
 }
 
 .navbar {
@@ -59,7 +92,6 @@ a {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #ffffff;
   padding: 1rem;
   width: 100%;
   box-sizing: border-box;
