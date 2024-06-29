@@ -5,8 +5,8 @@
     <div class="navbar-brand"><router-link to="/">Cabinet Jager</router-link></div>
     <div class="navbar-menu">
       <ul>
-        <li><a href="#home" @clic.preventk="scrollTo('home')">Le Cabinet</a></li>
-        <li><a href="#abilities" @clic.preventk="scrollTo('abilities')">Compétences</a></li>
+        <li><a href="#presentation">Le Cabinet</a></li>
+        <li><a href="#abilities">Compétences</a></li>
         <li><router-link to="/articles">Articles</router-link></li>
       </ul>
     </div>

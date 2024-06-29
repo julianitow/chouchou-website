@@ -1,13 +1,12 @@
-<!-- src/views/Home.vue -->
 <template>
   <div id="abilities">
     <div class="section-title">
-      <h1 class="big-title">Mes Compétences</h1>
+      <h1 class="title">Mes Compétences</h1>
     </div>
-    <div class="top-container">
+    <div class="container">
       <div class="top">
         <h2 class="section-title title">Droit routier</h2>
-        <div class="content right-aligned">
+        <div class="content aligned">
           <p>
             Dans le domaine particulier du droit routier, où chaque virage peut réserver son lot de surprises juridiques, il est essentiel de s'appuyer sur des professionnels pour assurer une défense solide et efficace.
           </p>
@@ -32,10 +31,11 @@
         </div>
       </div>
     </div>
-    <div class="bottom-container">
+    <div class="divider"></div>
+    <div class="container bottom">
       <div class="bottom">
         <h2 class="section-title title">Droit Pénal</h2>
-        <div class="content left-aligned">
+        <div class="content aligned">
           <p>
             Le droit pénal est une branche essentielle du système juridique chargée de définir les infractions (contraventions, délits et crimes) et de déterminer les peines qui en découlent. 
           </p>
@@ -71,20 +71,31 @@ export default {
 
 <style scoped>
 #abilities {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #333;
+  max-width: 900px;
+  margin-top: 10vh;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 20px;
+  background-color: #f9f9f9;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
 }
 
-.big-title {
-  font-family: 'Saudagar';
+.big-title, .title {
   font-size: 36px;
   margin: 0;
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+  color: #000 !important;
 }
 
-.title {
-  font-family: 'Saudagar';
-  font-size: 36px;
-  margin: 0;
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+.divider {
+  width: 100%;
+  height: 2px;
+  background-color: #ccc;
+  margin: 20px 0;
+  opacity: 0.6;
 }
 
 .section-title {
@@ -93,41 +104,19 @@ export default {
   font-weight: bold;
 }
 
-.content {
-  font-family: 'Open Sans', sans-serif;
-  padding: 50px;
+.aligned {
   text-align: justify;
-  line-height: 1.6;
-  color: #495057;
+  margin: 0 auto;
+  width: 80%;
 }
 
-.right-aligned {
-  text-align: justify;
-  margin-left: 100px;
-  width: 80%; /* Adjust this value to control the width of the content */
-}
-
-.left-aligned {
-  text-align: justify;
-  margin-right: 100px; /* Adjust this value to fine-tune the centering */
-  width: 80%; /* Adjust this value to control the width of the content */
-}
-
-.top-container, .bottom-container {
-  width: 100%;
-}
-
-.top-container {
+.container {
   background-color: #f8f9fa;
+  border-radius: 8px 8px 0 0;
 }
 
-.bottom-container {
-  background-color: #ffffff;
-}
-
-.top, .bottom {
-  align-items: center;
-  padding: 40px;
+.bottom {
+  margin-bottom: 10px;;
 }
 
 a.section-title {

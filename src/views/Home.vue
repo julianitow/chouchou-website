@@ -23,6 +23,7 @@ export default {
 .caret {
   animation: bounce 2s ease infinite;
 }
+
 @keyframes bounce {
 	0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
 	40% {transform: translateY(-30px);}
@@ -48,6 +49,12 @@ export default {
   padding: 20px;
   background-color: #fff;
   color: #000;
+}
+
+.title {
+  background: -webkit-linear-gradient(#eee, #cfa959);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .caret {

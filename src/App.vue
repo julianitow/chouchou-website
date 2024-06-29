@@ -27,11 +27,12 @@ export default {
   },
   methods: {
     scrollTo(section) {
-      console.log('CLICKED')
+      const navbar = document.getElementsByClassName('navbar')[0];
+      console.log(navbar);
       const element = document.getElementById(section);
-      if (element) {
+      if (element && navbar) {
         window.scrollTo({
-          top: element.offsetTop,
+          top: element.offsetTop + navbar.clientHeight,
           behavior: 'smooth'
         });
       }
@@ -61,9 +62,14 @@ body {
   letter-spacing: 0.1em;
   margin: 0;
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
-  background: -webkit-linear-gradient(#eee, #cfa959);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+}
+
+.content {
+  font-family: 'Open Sans', sans-serif;
+  padding: 50px;
+  text-align: justify;
+  line-height: 1.6;
+  color: #495057;
 }
 
 </style>
