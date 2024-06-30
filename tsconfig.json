@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "outDir": "../reverse-proxy/cyriel-website/",
     "target": "ES2020",
     "useDefineForClassFields": true,
     "module": "ESNext",
