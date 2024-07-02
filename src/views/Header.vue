@@ -3,8 +3,8 @@
   <div id="header">
     <header class="header">
       <img src="/assets/logo.svg" alt="Cabinet Jager Logo" class="logo" />
-      <h1 class="title">C A B I N E T &nbsp; J A G E R</h1>
-      <p class="subtitle">- AVOCAT AU BARREAU DE PARIS -</p>
+      <h1 class="title">C A B I N E T <span v-if="!isMobile()">&nbsp;</span><span v-else><br></span> J A G E R</h1>
+      <p class="subtitle">- AVOCATE AU BARREAU DE PARIS -</p>
       <p class="location">- PARIS • FRANCE -</p>
       <span class="caret" @click="scrollTo('presentation')">
         <img src="/assets/icons/caret-down.svg" alt="Caret down" class="caret-down" />
@@ -17,6 +17,9 @@
 export default {
   name: 'Header',
   methods: {
+    isMobile() {
+      return window.innerWidth <= 768;
+    },
     scrollTo(section) {
       const navbar = document.getElementsByClassName('navbar')[0];
       console.log(navbar);
@@ -152,6 +155,10 @@ export default {
     height: 1px; /* Hauteur du diviseur */
     margin: 20px 0; /* Marge au-dessus et en dessous du diviseur */
     background-color: #ccc; /* Couleur du diviseur */
+  }
+
+  .title {
+    font-size: 50px;
   }
 }
 </style>
