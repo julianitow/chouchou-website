@@ -46,6 +46,12 @@ body {
   font-family: Avenir, Helvetica, Arial, sans-serif;
 }
 
+.title-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
 .title {
   font-family: 'Saudagar';
   font-size: 65px;

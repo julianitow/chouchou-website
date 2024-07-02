@@ -1,7 +1,7 @@
 <template>
   <div id="abilities">
-    <div class="section-title">
-      <h1 class="title">Mes Compétences</h1>
+    <div class="title-container">
+      <h3 class="title">DOMAINE DE COMPÉTENCE</h3>
     </div>
     <div class="container">
       <div class="top">
@@ -83,7 +83,14 @@ export default {
   border-radius: 8px;
 }
 
-.big-title, .title {
+h3.title {
+  font-size: 24px;
+  color: #222;
+  border-bottom: 2px solid #555;
+  padding-bottom: 5px;
+}
+
+h2.title {
   font-size: 36px;
   margin: 0;
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);

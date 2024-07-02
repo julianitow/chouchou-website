@@ -2,12 +2,12 @@
     <div id="contact">
         <div class="contact-container">
             <div class="contact-left">
-                <h3 class="contact-title">Contactez-nous</h3>
+                <h3 class="contact-title">Contact</h3>
                 <p class="contact-info">
                     <strong>Adresse:</strong><br>
                     123 Rue de Exemple, 75000 Paris, France<br><br>
                     <strong>Email:</strong><br>
-                    <a href="mailto:">contact@cabinetjager.fr</a><br><br>
+                    <a :href="'mailto:' + email + '?subject=[WEB] - Demande de contact'">{{ email }}</a><br><br>
                     <strong>Téléphone:</strong><br>
                     <a href="tel:">+33 1 23 45 67 89</a>
                 </p>
@@ -24,13 +24,17 @@
 <script>
 export default {
     name: 'Contact',
+    data() {
+        return {
+            email: 'contact@avocat.cabinet-jager.fr'
+        }
+    }
 };
 </script>
 
 <style scoped>
 #contact {
     padding: 50px 20px;
-    background-color: #f4f4f4;
 }
 
 .contact-container {
@@ -57,6 +61,7 @@ export default {
     margin-bottom: 20px;
     text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
     text-align: center;
+    color: black;
 }
 
 .contact-info {

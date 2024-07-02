@@ -64,12 +64,6 @@ p {
   text-align: justify;
 }
 
-.title-container {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 20px;
-}
-
 .title {
   font-size: 24px;
   color: #222;
