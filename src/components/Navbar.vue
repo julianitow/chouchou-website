@@ -29,10 +29,20 @@
 export default {
   mounted() {
       document.addEventListener('scroll', () => {
+        const mobileNavbar = document.querySelector('.navbar-menu ul');
+        let isMobileNavbar = false;
+        if (mobileNavbar) {
+          isMobileNavbar = mobileNavbar.classList.contains('--open');
+          if (isMobileNavbar) {
+            this.toggleMenu();
+            return;
+          }
+        }
+        const scrollBound = mobileNavbar ? 780 : 100;
         const scrollPosition = window.scrollY;
         const navbar = document.getElementsByClassName('navbar')[0];
         if (!navbar) return;
-        if (scrollPosition > 100) {
+        if (scrollPosition > scrollBound) {
             navbar.classList.add('visible');
             navbar.classList.remove('hidden');
         } else {
@@ -46,6 +56,7 @@ export default {
       const navbarMenu = document.querySelector('.navbar-menu ul');
       if (!navbarMenu) return;
       navbarMenu.classList.toggle('show');
+      navbarMenu.classList.toggle('--open');
     },
   }
 };
@@ -169,22 +180,41 @@ a {
 
 @media (max-width: 768px) {
   .navbar-menu ul {
-    display: none; /* Masquer la liste de navigation par défaut sur les appareils mobiles */
+    position: fixed;
+    display: none;
     position: absolute;
     left: 0;
     width: 100%;
-    background-color: #ffffff;
-    padding: 10px;
+    padding-top: 45px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     box-sizing: border-box;
   }
 
   .navbar-menu ul.show {
-    display: block; /* Afficher la liste de navigation lorsque le menu burger est cliqué */
+    display: block;
+    z-index: -1;
+    background-color: whitesmoke;
+  }
+
+  .navbar-menu ul li {
+    text-decoration: none;
+    position: relative;
+    color: black;
+    height: 100px;
   }
 
   .burger-menu {
-    display: block; /* Afficher le bouton burger sur les appareils mobiles */
+    display: block;
+  }
+
+  .hidden {
+    transition: background-color 1s ease;
+    background-color: transparent;
+  }
+
+  .visible{
+    transition: background-color 1s ease;
+    background-color: whitesmoke;
   }
 }
 </style>
