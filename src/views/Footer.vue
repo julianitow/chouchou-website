@@ -4,8 +4,8 @@
       <footer class="footer">
         <div class="footer-content">
           <p style="color: white;">© 2024 Cabinet Jager. Tous droits réservés.</p>
-          <p style="color: white;">Contact: contact@cabinetjager.com</p>
-          <p style="color: white;">Adresse: 123 Rue de Paris, 75000 Paris, France</p>
+          <p style="color: white;">Contact: contact@cabinet-jager.avocat.fr</p>
+          <p style="color: white;">Adresse: 87 rue Turenne, 75003 Paris, France</p>
         </div>
       </footer>
     </div>
