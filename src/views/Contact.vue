@@ -5,11 +5,11 @@
                 <h3 class="contact-title">Contact</h3>
                 <p class="contact-info">
                     <strong>Adresse:</strong><br>
-                    123 Rue de Exemple, 75000 Paris, France<br><br>
+                    87 rue Turenne, 75003 Paris, France<br><br>
                     <strong>Email:</strong><br>
                     <a :href="'mailto:' + email + '?subject=[WEB] - Demande de contact'">{{ email }}</a><br><br>
                     <strong>Téléphone:</strong><br>
-                    <a href="tel:">+33 1 23 45 67 89</a>
+                    <a href="tel:+33765246101">+33 7 65 24 61 01</a>
                 </p>
             </div>
             <div class="contact-right">
@@ -26,7 +26,7 @@ export default {
     name: 'Contact',
     data() {
         return {
-            email: 'contact@avocat.cabinet-jager.fr'
+            email: 'contact@cabinet-jager.avocat.fr'
         }
     }
 };

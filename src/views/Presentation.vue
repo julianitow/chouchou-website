@@ -1,7 +1,7 @@
 <template>
   <div id="presentation">
       <div class="title-container">
-          <h3 class="title">LE CABINET</h3>
+          <h3 class="title">PRESENTATION</h3>
       </div>
       <div class="picture-container">
           <figure>
