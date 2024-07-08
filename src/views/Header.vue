@@ -3,7 +3,7 @@
   <div id="header">
     <header class="header">
       <img src="/assets/logo.svg" alt="Cabinet Jager Logo" class="logo" />
-      <h1 class="title">C A B I N E T <span v-if="!isMobile()">&nbsp;</span><span v-else><br></span> J A G E R</h1>
+      <h1 class="title">M A Î T R E <span v-if="!isMobile()">&nbsp;</span><span v-else><br></span> J A G E R</h1>
       <p class="subtitle">- AVOCATE AU BARREAU DE PARIS -</p>
       <p class="location">- PARIS • FRANCE -</p>
       <span class="caret" @click="scrollTo('presentation')">
