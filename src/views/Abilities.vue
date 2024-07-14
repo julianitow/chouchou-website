@@ -2,7 +2,7 @@
   <div id="abilities">
     <div class="ability">
       <div class="title-container">
-        <h3 class="title">DOMAINE DE COMPÉTENCE</h3>
+        <h3 class="title">DOMAINE DE COMPÉTENCES</h3>
       </div>
       <div class="container">
         <div class="top">

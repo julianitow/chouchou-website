@@ -22,11 +22,12 @@ export default {
     },
     scrollTo(section) {
       const navbar = document.getElementsByClassName('navbar')[0];
-      console.log(navbar);
       const element = document.getElementById(section);
       if (element && navbar) {
+        const top = element.offsetTop - navbar.clientHeight;
+        console.log(top)
         window.scrollTo({
-          top: element.offsetTop,
+          top,
           behavior: 'smooth'
         });
       }
@@ -75,7 +76,7 @@ export default {
 }
 
 .caret {
-  position: fixed;
+  position: absolute;
   bottom: 0;
 }
 
