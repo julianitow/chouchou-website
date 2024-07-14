@@ -13,9 +13,11 @@
                 </p>
             </div>
             <div class="contact-right">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.990213217114!2d2.2922920156743244!3d48.858844179287175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66fdfdfdfdfdf%3A0xfaceaceaceace!2sEiffel%20Tower!5e0!3m2!1sen!2sfr!4v1618319792321!5m2!1sen!2sfr"
-                    width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                <div style="width: 100%">
+                    <iframe width="100%" height="450" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=100%25&amp;height=450&amp;hl=en&amp;q=87%20rue%20Turenne,%2075003%20Paris,%20France+(Ma%C3%AEtre%20Jager)&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=B&amp;output=embed">
+                        <a href="https://www.gps.ie/">gps systems</a>
+                    </iframe>
+                </div>
             </div>
         </div>
     </div>

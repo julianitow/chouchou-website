@@ -32,14 +32,14 @@
               préoccupations et de comprendre les tenants et aboutissants de leur affaire, afin de leur offrir un
               accompagnement personnalisé et des conseils juridiques éclairés.
             </p>
-            <p>
+            <p style="text-decoration: underline;">
               Qu’il s’agisse d’excès de vitesse, de conduite sous l’empire d’un état alcoolique/sous ivresse manifeste
               ou après avoir fait usage de stupéfiants, d'utilisation du téléphone au volant, de non-respect de l’arrêt
               imposé par un feu rouge ou un stop, d’accident routier, de suspension ou de perte totale des points du
               permis de conduire etc., Maître JAGER intervient à chaque étape de votre dossier pour vous soutenir et
               défendre vos droits.
             </p>
-            <p>
+            <p style="font-weight: bold;">
               Le Cabinet propose ainsi une gamme complète de services en droit routier, couvrant tous les aspects de la
               défense des conducteurs, tant sur le plan pénal, en assistant ou représentant les auteurs comme les
               victimes d’infractions routières, que sur le plan administratif, dans le cadre d’invalidation ou de
@@ -67,15 +67,15 @@
               clients en leur apportant des conseils juridiques avisés et en les accompagnant à chaque étape de la
               procédure pénale.
             </p>
-            <p>
+            <p style="font-weight: bold;">
               Du dépôt de plainte à l'audience de jugement, en passant par l’assistance en garde à vue/audition libre ou
               lors de l’instruction, jusqu’à l’exécution de la peine prononcée par la juridiction, Maître JAGER veille à
               ce que les droits de ses clients soient respectés tout au long de la procédure et à ce qu'ils bénéficient
               d'une défense efficace et éclairée.
             </p>
             <p>
-              Quel que soit le type d’infraction (violences, atteintes sexuelles, harcèlement, vol, escroquerie,
-              blanchiment, corruption, homicide, infractions en lien avec les stupéfiants/alcool etc.), Maître JAGER
+              Quel que soit le type d’infraction (<a style="color: inherit; text-decoration: underline;">violences, atteintes sexuelles, harcèlement, vol, escroquerie,
+              blanchiment, corruption, homicide, infractions en lien avec les stupéfiants/alcool etc.</a>), Maître JAGER
               analyse minutieusement la régularité de la procédure pénale pour soulever les nullités potentielles et
               ainsi obtenir la relaxe ou l’acquittement de ses clients.
             </p>
@@ -84,7 +84,7 @@
               lourdes tant pour les personnes prévenues/accusées que les victimes.
             </p>
             <p>
-              Chaque affaire pénale étant unique, Maître JAGER adopte une approche personnalisée et confidentielle pour
+              Chaque affaire pénale étant unique, Maître JAGER adopte une approche <a style="color: inherit; font-weight: bold;"> personnalisée et confidentielle</a> pour
               chacun de ses clients avec la détermination, le professionnalisme et l’humanité qui la caractérisent.
             </p>
           </div>

@@ -126,4 +126,32 @@ export default {
 .button-container a:hover {
   background-color: #555;
 }
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    padding-bottom: 20px;
+  }
+
+  .left, .right {
+    padding: 10px;
+  }
+
+  .right h2 {
+    font-size: 20px;
+  }
+
+  .right p {
+    font-size: 14px;
+  }
+
+  .quote {
+    margin-top: 80%;
+    margin-left: 0;
+    margin-right: 15px;
+    padding-bottom: 10px;
+    text-align: center;
+  }
+}
+
 </style>

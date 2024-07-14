@@ -135,31 +135,32 @@ export default {
 }
 
 @media (max-width: 768px) {
-
-  .home {
-    overflow-y: auto;
+  .title {
+    font-size: 40px; /* Reduced font size */
   }
 
-  .picture-container {
-    width: 100%;
-    position: relative;
-    top: 0;
+  .subtitle, .location {
+    font-size: 14px; /* Reduced font size */
   }
 
-  .left, .right {
-    flex-basis: 100%;
+  .logo {
+    width: 120px; /* Reduced logo size */
+    margin-bottom: 15px;
+  }
+
+  .caret {
+    bottom: 10px; /* Adjusted for better visibility */
+  }
+
+  .header {
+    padding: 10px; /* Reduced padding */
   }
 
   .divider {
-    display: block; /* Afficher le diviseur sur les appareils mobiles */
-    width: 100%; /* Largeur du diviseur */
-    height: 1px; /* Hauteur du diviseur */
-    margin: 20px 0; /* Marge au-dessus et en dessous du diviseur */
-    background-color: #ccc; /* Couleur du diviseur */
-  }
-
-  .title {
-    font-size: 50px;
+    width: 100%;
+    height: 1px;
+    margin: 20px 0;
+    background-color: #ccc;
   }
 }
 </style>
