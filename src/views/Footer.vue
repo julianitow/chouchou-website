@@ -101,6 +101,7 @@ export default {
 }
 
 a {
+  font-size: 14px;
   text-decoration: underline;
   cursor: pointer;
   color: #fff;
