@@ -19,7 +19,7 @@
 
         Forte de ses expériences au sein de cabinets d’avocats renommés, elle a développé une pratique solide du droit pénal et du droit routier. 
       </p>
-      <p style="font-family: bold;">
+      <p style="font-weight: bold;">
         Maître JAGER exerce exclusivement en droit pénal, en droit routier ainsi que dans le contentieux du permis à points, sur l’intégralité du territoire français.
       </p>
     </div>
