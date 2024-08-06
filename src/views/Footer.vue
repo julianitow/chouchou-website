@@ -110,7 +110,6 @@ a {
 .footer {
   background-color: #333;
   color: #fff;
-  padding: 20px;
   text-align: center;
   width: 100%;
   position: relative;
@@ -119,6 +118,7 @@ a {
 .footer-content {
   max-width: 800px;
   margin: 0 auto;
+  padding: 20px;
 }
 
 .no-scroll {
