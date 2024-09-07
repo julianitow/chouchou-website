@@ -24,16 +24,17 @@ export default {
   name: 'App',
   mounted() {
     document.addEventListener('touchend', (e: TouchEvent) => {
-      if(e.target.style.display) {
-        e.target.style.display = 'none';
+      if (!e.target) return;
+      if((e.target as HTMLElement).style.display) {
+        (e.target as HTMLElement).style.display = 'none';
       }
     });
     document.addEventListener('keydown', (e: KeyboardEvent) => {
       if (e.key !== KEY.Escape) return;
       const popups =  document.getElementsByClassName('popup')
       for (const popup of popups) {
-        if (popup.style.display) {
-          popup.style.display = 'none';
+        if ((popup as HTMLElement).style.display) {
+          (popup as HTMLElement).style.display = 'none';
         }
       }
     });
