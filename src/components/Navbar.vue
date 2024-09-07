@@ -2,7 +2,7 @@
   <link href='https://fonts.googleapis.com/css?family=Great Vibes' rel='stylesheet'>
   <nav class="navbar hidden">
     <div class="navbar-logo"><router-link class="logo" to="/"><img class="logo" src="/assets/logo.svg"></router-link></div>
-    <div class="navbar-brand"><a href="#header">Maître Jager</a></div>
+    <div class="navbar-brand"><a href="#header">Maître Jager [DEV] </a></div>
     <div class="navbar-menu">
       <ul>
         <li><a href="#presentation">Présentation</a></li>
