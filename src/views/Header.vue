@@ -71,6 +71,7 @@ export default {
 
 .title {
   background: -webkit-linear-gradient(#eee, #cfa959);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
