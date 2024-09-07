@@ -150,6 +150,18 @@ export default {
     padding-bottom: 10px;
     text-align: center;
   }
+
+  @media (max-width: 768px) {
+    .quote {
+      background-color: rgba(051, 051, 051, 0.8);
+      font-size: small;
+      margin-top: 80%;
+      margin-left: 80px;
+      margin-right: 30px;
+      padding-bottom: 10px;
+      text-align: center;
+    }
+  }
 }
 
 </style>

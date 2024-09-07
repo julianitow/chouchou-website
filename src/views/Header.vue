@@ -140,6 +140,10 @@ export default {
 }
 
 @media (max-width: 768px) {
+  .picture {
+    background-size: auto;
+  }
+
   .title {
     font-size: 40px; /* Reduced font size */
   }
