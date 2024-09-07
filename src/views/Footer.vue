@@ -93,9 +93,9 @@ export default {
 }
 
 .close {
-  position: absolute;
+  position: sticky;
   top: 10px;
-  right: 10px;
+  margin-left: 95%;
   font-size: 20px;
   cursor: pointer;
 }

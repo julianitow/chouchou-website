@@ -10,7 +10,7 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
 import Navbar from './components/Navbar.vue';
 import Abilities from './views/Abilities.vue';
 import Header from './views/Header.vue';
@@ -18,8 +18,26 @@ import Footer from './views/Footer.vue';
 import Presentation from './views/Presentation.vue';
 import Contact from './views/Contact.vue';
 
+enum KEY { Escape = 'Escape' }
+
 export default {
   name: 'App',
+  mounted() {
+    document.addEventListener('touchend', (e: TouchEvent) => {
+      if(e.target.style.display) {
+        e.target.style.display = 'none';
+      }
+    });
+    document.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key !== KEY.Escape) return;
+      const popups =  document.getElementsByClassName('popup')
+      for (const popup of popups) {
+        if (popup.style.display) {
+          popup.style.display = 'none';
+        }
+      }
+    });
+  },
   components: {
     Navbar,
     Header,
