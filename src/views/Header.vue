@@ -1,6 +1,8 @@
 <!-- src/views/Home.vue -->
 <template>
   <div id="header">
+    <div class="picture"></div>
+    <div class="overlay"></div>
     <header class="header">
       <img src="/assets/logo.svg" alt="Cabinet Jager Logo" class="logo" />
       <h1 class="title">M A Î T R E <span v-if="!isMobile()">&nbsp;</span><span v-else><br></span> J A G E R</h1>
@@ -50,7 +52,7 @@ export default {
 
 #header {
   text-align: center;
-  background-color: #000000;
+  /*background-color: #000000;*/
   color: #fff;
   min-height: 100vh;
   display: flex;
@@ -86,6 +88,7 @@ export default {
 }
 
 .header {
+  z-index: 1;
   max-width: 800px;
   margin: 0 auto;
 }
@@ -107,25 +110,26 @@ export default {
   font-weight: 300;
 }
 
-/*.overlay {
+.overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
   z-index: 0;
-  background: rgba(255, 255, 255, 0.6)
-}*/
+  background: rgba(0, 0, 0, 0.6)
+}
 
-/*.picture {
-  width: 200px;
-  height: 250px;
-  border-radius: 50%;
-  background-color: #ccc;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}*/
+.picture {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: -1;
+  background-image: url("/public/assets/img/header-background.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
+}
 
 .divider {
   width: 1px; /* Largeur du trait */

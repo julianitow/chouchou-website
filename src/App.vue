@@ -37,6 +37,11 @@ export default {
   src: url('/assets/fonts/Saudagar.ttf');
 }
 
+@font-face {
+  font-family: 'Quicksand';
+  src: url('/assets/fonts/Quicksand.ttf');
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -60,12 +65,16 @@ body {
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
 
+.subtitle {
+  font-family: 'Quicksand', sans-serif;
+}
+
 .content {
-  font-family: 'Open Sans', sans-serif;
+  font-family: 'Quicksand', sans-serif;
   padding: 50px;
   text-align: justify;
   line-height: 1.6;
-  color: #495057;
+  color: #323232;
 }
 
 </style>
