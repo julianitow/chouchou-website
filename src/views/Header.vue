@@ -5,9 +5,10 @@
     <div class="overlay"></div>
     <header class="header">
       <img src="/assets/logo.svg" alt="Cabinet Jager Logo" class="logo" />
-      <h1 class="title">M A Î T R E <span v-if="!isMobile()">&nbsp;</span><span v-else><br></span> J A G E R</h1>
+      <h1 class="title"><span v-if="!isMobile()">Maître Cyriel Jager</span><span v-else>Maître Jager</span></h1>
+      <br>
       <p class="subtitle">- AVOCATE AU BARREAU DE PARIS -</p>
-      <p class="location">- PARIS • FRANCE -</p>
+      <p class="location">- Pénal • Routier -</p>
       <span class="caret" @click="scrollTo('presentation')">
         <img src="/assets/icons/caret-down.svg" alt="Caret down" class="caret-down" />
       </span>
@@ -72,7 +73,7 @@ export default {
 }
 
 .title {
-  background: -webkit-linear-gradient(#eee, #cfa959);
+  background: -webkit-linear-gradient(#ffffff, #ffffff);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

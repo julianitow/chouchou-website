@@ -1,20 +1,22 @@
 <template>
   <link href='https://fonts.googleapis.com/css?family=Great Vibes' rel='stylesheet'>
   <nav class="navbar hidden">
-    <div class="navbar-logo"><router-link class="logo" to="/"><img class="logo" src="/assets/logo.svg"></router-link></div>
+    <div class="navbar-logo"><router-link class="logo" to="/"><img class="logo" src="/assets/logo.svg"></router-link>
+    </div>
     <div class="navbar-brand"><a href="#header">Maître Jager [DEV] </a></div>
     <div class="navbar-menu">
       <ul>
         <li><a href="#presentation">Présentation</a></li>
         <li><a href="#abilities">Compétences</a></li>
-        <li><router-link to="/articles">Articles</router-link></li>
+        <li><router-link to="/articles">Actualités</router-link></li>
+        <li v-if="isMobileNavbar"><a href="#contact">Contact</a></li>
       </ul>
     </div>
     <div class="navbar-right">
       <div class="navbar-menu">
         <ul>
           <li><a href="#contact">Contact</a></li>
-        </ul>  
+        </ul>
       </div>
     </div>
     <div class="burger-menu" @click="toggleMenu">
@@ -28,28 +30,41 @@
 <script lang="ts">
 export default {
   mounted() {
-      document.addEventListener('scroll', () => {
-        const mobileNavbar = document.querySelector('.navbar-menu ul');
-        let isMobileNavbar = false;
-        if (mobileNavbar) {
-          isMobileNavbar = mobileNavbar.classList.contains('--open');
-          if (isMobileNavbar) {
-            this.toggleMenu();
-            return;
-          }
+    const navbar = document.getElementsByClassName('navbar')[0];
+    const mobileNavbar = document.querySelector('.navbar-menu ul');
+    this.isMobileNavbar = false;
+    navbar.addEventListener('click', (e: Event) => {
+      const targetHref = (e.target as any).href;
+      const hrefArrSlash = targetHref.split('/');
+      if (document.location.href.includes('articles')) {
+        if (hrefArrSlash[hrefArrSlash.length - 1] !== 'articles') {
+          document.location.href = document.location.href.replace('articles', '');
+          document.location.href = document.location.href + targetHref;
         }
+      }
+    });
+    document.addEventListener('scroll', () => {
+      if (mobileNavbar) {
+        this.isMobileNavbar = mobileNavbar.classList.contains('--open');
+        console.log(this.isMobileNavbar);
+        if (this.isMobileNavbar) {
+          this.toggleMenu();
+          return;
+        }
+      }
+      if (!document.location.href.includes('articles')) {
         const scrollBound = mobileNavbar ? 780 : 100;
         const scrollPosition = window.scrollY;
-        const navbar = document.getElementsByClassName('navbar')[0];
         if (!navbar) return;
         if (scrollPosition > scrollBound) {
-            navbar.classList.add('visible');
-            navbar.classList.remove('hidden');
+          navbar.classList.add('visible');
+          navbar.classList.remove('hidden');
         } else {
-            navbar.classList.add('hidden');
-            navbar.classList.remove('visible');
+          navbar.classList.add('hidden');
+          navbar.classList.remove('visible');
         }
-      });
+      }
+    });
   },
   methods: {
     toggleMenu() {
@@ -58,6 +73,11 @@ export default {
       navbarMenu.classList.toggle('show');
       navbarMenu.classList.toggle('--open');
     },
+  },
+  data() {
+    return {
+      isMobileNavbar: false,
+    }
   }
 };
 </script>
@@ -73,7 +93,7 @@ a {
 }
 
 .navbar.visible a {
-  color: black; 
+  color: black;
 }
 
 .logo {
@@ -85,7 +105,7 @@ a {
   background-color: transparent;
 }
 
-.visible{
+.visible {
   transition: background-color 1s ease;
   background-color: whitesmoke;
 }
@@ -139,7 +159,8 @@ a {
 }
 
 .navbar-right {
-  margin-left: auto; /* Pour aligner "Me contacter" à droite */
+  margin-left: auto;
+  /* Pour aligner "Me contacter" à droite */
   width: 150px;
 }
 
@@ -150,10 +171,14 @@ a {
   bottom: 0;
   width: 0;
   top: 2;
-  height: 1px; /* Hauteur du trait de soulignement */
-  background-color: black; /* Couleur du trait */
-  transition: width 0.3s ease; /* Animation de la largeur */
-  transform: translateX(-50%); /* Centrer le trait */
+  height: 1px;
+  /* Hauteur du trait de soulignement */
+  background-color: black;
+  /* Couleur du trait */
+  transition: width 0.3s ease;
+  /* Animation de la largeur */
+  transform: translateX(-50%);
+  /* Centrer le trait */
 }
 
 .navbar.hidden .navbar-menu ul li a::after {
@@ -166,7 +191,8 @@ a {
 }
 
 .burger-menu {
-  display: none; /* Masquer le bouton burger par défaut */
+  display: none;
+  /* Masquer le bouton burger par défaut */
   cursor: pointer;
 }
 
@@ -212,7 +238,7 @@ a {
     background-color: transparent;
   }
 
-  .visible{
+  .visible {
     transition: background-color 1s ease;
     background-color: whitesmoke;
   }

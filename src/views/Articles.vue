@@ -1,271 +1,154 @@
-<!-- src/views/Home.vue -->
 <template>
-    <div class="articles">
-      <div class="card-container">
-        <div class="card" @click="openPopup('popup1')">
-          <img src="https://via.placeholder.com/300" alt="Card Image" />
-          <h2 class="card-title">{{ article1.title }}</h2>
+  <div class="cards-container">
+    <div class="card" v-for="(item, index) in articles" :key="index">
+      <div class=" card-content">
+        <div class="image">
+          <img :src="item.image.content" alt="Illustration" />
         </div>
-        <div class="card" @click="openPopup('popup2')">
-          <img src="https://via.placeholder.com/300" alt="Card Image" />
-          <h2 class="card-title">Article 2</h2>
+        <div class="actu-content">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <div class="keywords">
+            <span v-for="(keyword, kIndex) in item.keywords" :key="kIndex" class="keyword">
+              #{{ keyword }}
+            </span>
+          </div>
         </div>
-        <div class="card" @click="openPopup('popup3')">
-          <img src="https://via.placeholder.com/300" alt="Card Image" />
-          <h2 class="card-title">Article 3</h2>
-        </div>
-      </div>
-    </div><!-- card container-->
-    <div class="popup" id="popup1">
-      <div class="popup-content">
-        <span class="close" @click="closePopup('popup1')">&times;</span>
-        <h2>{{ article1.title }}</h2>
-        <div class="article-content" v-html="article1.content"></div>
       </div>
     </div>
-  </template>
-  
-  <script>
-  export default {
-    name: 'Home',
-    data() {
-      return {
-        article1: {
-          title: "COMPARUTION SUR RECONNAISSANCE PRÉALABLE DE CULPABILITÉ",
-          content: ""
-        + "La Comparution sur Reconnaissance Préalable de Culpabilité (CRPC) est une procédure pénale spécifique permettant à une personne soupçonnée d'avoir commis une infraction de reconnaître sa culpabilité devant le procureur de la République en échange d'une sanction allégée. Ce cours magistral explorera en profondeur les principes, les procédures et les enjeux de la CRPC dans le système judiciaire français."
-        + "I- Conditions de la CRPC"
-        + "●	Infractions XXXXXX"
-        + "●	Reconnaissance des faits"
-        + "●	Aucune nullité soulevées"
-        + "●	Acceptation pine proposée"
+  </div>
+</template>
 
-        + "II. Déroulement de la Procédure CRPC :"
-        + "1.	Convocation par le Procureur : Lorsque le procureur dispose d'indices suffisants de la commission d'une infraction, il peut convoquer l'auteur présumé des faits pour une CRPC. Cette convocation est accompagnée d'un document présentant les faits reprochés et les droits de la personne mise en cause."
-        + "2.	Entretien avec le Procureur : Au cours de cet entretien, le procureur expose à la personne mise en cause les éléments de preuve à charge et lui offre la possibilité de reconnaître sa culpabilité. L'individu peut être assisté par un avocat lors de cet entretien."
-        + "3.	Proposition de Sanction : Si la personne reconnaît sa culpabilité, le procureur lui fait une proposition de sanction. Cette sanction est discutée entre les parties afin d'aboutir à un accord."
-        + "4.	Homologation par le Juge : Une fois l'accord trouvé entre le procureur et la personne mise en cause, il est soumis à l'homologation d'un juge. Si le juge valide l'accord, celui-ci devient exécutoire et met fin à la procédure."
-        } 
-      }
+<script lang="ts">
+import { _ArticleService } from "../services";
+import { IArticle } from '../interfaces/IArticle';
+import { IFile } from "../interfaces/IFile";
+
+export default {
+  data() {
+    let articles: IArticle[] = [];
+    return {
+      articles,
+      cards: [
+        {
+          title: "Titre 1",
+          summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sit amet eleifend augue, fringilla blandit ligula. Curabitur tempus nisl nisl, eget interdum lacus rhoncus et. Etiam libero eros, ornare sit amet rhoncus sed, dictum ut nulla. Phasellus mollis quis leo vel ultricies. Morbi ultricies tincidunt tortor, at consequat ligula malesuada vel.",
+          image: "https://placehold.co/150",
+          keywords: ["actualité", "info", "top"],
+          showKeywords: false,
+        },
+        {
+          title: "Titre 2",
+          summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sit amet eleifend augue, fringilla blandit ligula. Curabitur tempus nisl nisl, eget interdum lacus rhoncus et. Etiam libero eros, ornare sit amet rhoncus sed, dictum ut nulla. Phasellus mollis quis leo vel ultricies. Morbi ultricies tincidunt tortor, at consequat ligula malesuada vel.",
+          image: "https://placehold.co/150",
+          keywords: ["buzz", "monde", "analyse"],
+          showKeywords: false,
+        },
+        {
+          title: "Titre 3",
+          summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sit amet eleifend augue, fringilla blandit ligula. Curabitur tempus nisl nisl, eget interdum lacus rhoncus et. Etiam libero eros, ornare sit amet rhoncus sed, dictum ut nulla. Phasellus mollis quis leo vel ultricies. Morbi ultricies tincidunt tortor, at consequat ligula malesuada vel.",
+          image: "https://placehold.co/150",
+          keywords: ["breaking", "vuejs", "design"],
+          showKeywords: false,
+        },
+      ],
+      ready: false,
+    };
+  },
+  methods: {
+    toImage(file: IFile): string {
+      const arrayBuffer = new Uint8Array((file.content as any).data);
+      const filenameSplit = file.name.split('.');
+      const imageFormat = filenameSplit[filenameSplit.length - 1];
+      const blob = new Blob([arrayBuffer], { type: `image/${imageFormat}` });
+      return URL.createObjectURL(blob);
     },
-    methods: {
-      openPopup(popupId) {
-        document.getElementById(popupId).style.display = 'flex';
-      },
-      closePopup(popupId) {
-        document.getElementById(popupId).style.display = 'none';
+    async fetchArticles(): Promise<void> {
+      this.articles = await _ArticleService.fetchAll();
+      for (const a of this.articles) {
+        a.image.content = this.toImage(a.image);
       }
+      this.ready = true;
+      console.log(this.articles);
+    },
+    toggleKeywords(index) {
+      this.cards[index].showKeywords = !this.cards[index].showKeywords;
+    },
+    setMarginContent(): void {
+      const navbar = document.getElementsByClassName('navbar')[0] as HTMLElement;
+      const cardsContainer = document.getElementsByClassName('cards-container')[0] as HTMLElement;
+      const height = navbar.clientHeight;
+      cardsContainer.style['margin-top'] = `${height + 10}px`;
     }
-  };
-  </script>
-  
-  <style scoped>
+  },
+  mounted() {
+    this.setMarginContent();
+    this.fetchArticles();
+  }
+};
+</script>
 
-  .card-container {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 20px;
-  }
+<style scoped>
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px;
+  justify-content: center;
+}
 
-  .card {
-    width: 200px;
-    padding: 15px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-  }
+.card {
+  border: 1px solid #ccc;
+  padding: 16px;
+  max-width: 400px;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+  background-color: #fff;
+  display: flex;
+  width: 300px;
+}
 
-  .card:hover {
-    transform: scale(1.05);
-  }
+.card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-4px);
+}
 
-  .card img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-  }
+.card-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
 
-  .card-title {
-    margin-top: 10px;
-    font-size: 18px;
-    color: #333;
-  }
+.image img {
+  width: 150px;
+  height: 150px;
+  border-radius: 4px;
+  object-fit: cover;
+}
 
-  /* Popups */
-  .popup {
-    display: none; /* Hidden by default */
-    position: fixed;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.6);
-    justify-content: center;
-    align-items: center;
-  }
+.actu-content {
+  flex: 1;
+}
 
-  .popup-content {
-    background-color: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    width: 80%;
-    max-width: 1200px;
-    text-align: center;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    position: relative;
-    overflow-y: auto;
-  }
+.actu-content h3 {
+  color: black;
+  font-size: 1.2em;
+  margin: 0 0 8px;
+}
 
-  .popup-content h2 {
-    margin-top: 0;
-  }
+.actu-content p {
+  font-size: 0.9em;
+  color: #555;
+  margin: 0;
+}
 
-  .popup-content p {
-    text-align: left;
-  }
+.keywords {
+  margin-top: 8px;
+}
 
-  .close {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    font-size: 20px;
-    cursor: pointer;
-  }
-
-  .column-title {
-    align-self: center;
-    margin-bottom: 1rem;
-    font-size: 24px; /* Ajuster la taille de police selon les besoins */
-    font-weight: bold;
-    top: 0;
-  }
-  
-  .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    background: rgba(255, 255, 255, 0.6)
-  }
-  
-  p {
-    text-align: center;
-    z-index: 2;
-    color: black;
-  }
-  
-  .abilities {
-    display: flex;
-    flex-wrap: wrap;
-    height: calc(100vh - 70px); /* Adjust based on your navbar height */
-    box-sizing: border-box;
-    padding: 20px;
-    /*background: url('../assets/img/home-background-croped.jpg');*/
-    background-size: cover;
-    overflow: hidden;
-  }
-  
-  .picture-container {
-    width: 50%;
-    z-index: 2;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 20px;
-    position: absolute;
-    top: 15vh;
-  }
-  
-  .picture {
-    width: 200px;
-    height: 250px;
-    border-radius: 50%;
-    background-color: #ccc;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .columns {
-    display: flex;
-    flex: 1;
-    flex-wrap: wrap;
-    align-items: stretch;
-  }
-  
-  .column {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-    box-sizing: border-box;
-  }
-  
-  .left, .right {
-    flex-basis: 45%;
-  }
-  
-  .divider {
-    width: 1px; /* Largeur du trait */
-    height: 50%; /* Hauteur du trait */
-    background-color: #ccc; /* Couleur du trait */
-    margin: auto; /* Centrage horizontal */
-    opacity: 0.6; /* Opacité */
-  }
-
-  @media (max-width: 768px) {
-    /* Adjustments for smaller screens */
-    .popup-content {
-      top: 90px; /* Adjust position under the navbar for smaller screens */
-    }
-  }
-
-  @media (max-width: 320px) {
-    /* Adjustments specifically for iPhone SE and similar small screens */
-    .popup-content {
-      top: 100px; /* Further adjust position for smaller screens */
-    }
-  }
-  
-  @media (max-width: 768px) {
-
-    .popup {
-      overflow-y: auto;
-      z-index: 2;
-    }
-
-    .popup-content {
-      top: 90px;
-    }
-  
-    .articles {
-      overflow-y: auto;
-    }
-  
-    .picture-container {
-      width: 100%;
-      position: relative;
-      top: 0;
-    }
-  
-    .left, .right {
-      flex-basis: 100%;
-    }
-  
-    .divider {
-      display: block; /* Afficher le diviseur sur les appareils mobiles */
-      width: 100%; /* Largeur du diviseur */
-      height: 1px; /* Hauteur du diviseur */
-      margin: 20px 0; /* Marge au-dessus et en dessous du diviseur */
-      background-color: #ccc; /* Couleur du diviseur */
-    }
-  }
-  </style>
-  
+.keyword {
+  font-size: 0.8em;
+  color: #007BFF;
+}
+</style>

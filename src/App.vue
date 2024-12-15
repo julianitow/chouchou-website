@@ -2,10 +2,15 @@
 <template>
   <div id="app">
     <Navbar />
-    <Header /> 
-    <Presentation />
-    <Abilities />
-    <Contact />
+    <div v-if="$route.path !== '/articles'">
+      <Header />
+      <Presentation />
+      <Abilities />
+      <Contact />
+    </div>
+    <div style="height: 100%;">
+      <Articles />
+    </div>
     <Footer />
   </div>
 </template>
@@ -13,6 +18,7 @@
 <script lang="ts">
 import Navbar from './components/Navbar.vue';
 import Abilities from './views/Abilities.vue';
+import Articles from './views/Articles.vue';
 import Header from './views/Header.vue';
 import Footer from './views/Footer.vue';
 import Presentation from './views/Presentation.vue';
@@ -25,13 +31,13 @@ export default {
   mounted() {
     document.addEventListener('touchend', (e: TouchEvent) => {
       if (!e.target) return;
-      if((e.target as HTMLElement).style.display) {
+      if ((e.target as HTMLElement).style.display) {
         (e.target as HTMLElement).style.display = 'none';
       }
     });
     document.addEventListener('keydown', (e: KeyboardEvent) => {
       if (e.key !== KEY.Escape) return;
-      const popups =  document.getElementsByClassName('popup')
+      const popups = document.getElementsByClassName('popup')
       for (const popup of popups) {
         if ((popup as HTMLElement).style.display) {
           (popup as HTMLElement).style.display = 'none';
@@ -43,6 +49,7 @@ export default {
     Navbar,
     Header,
     Abilities,
+    Articles,
     Footer,
     Presentation,
     Contact,
@@ -95,5 +102,4 @@ body {
   line-height: 1.6;
   color: #323232;
 }
-
 </style>
