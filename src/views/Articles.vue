@@ -1,15 +1,15 @@
 <template>
-  <div class="cards-container">
-    <div class="card" v-for="(item, index) in articles" :key="index">
+  <div class="cards-container" v-if="selectedArticle.title === undefined">
+    <div class="card" v-for="(a, index) in articles" :key="index" @click="selectedArticle = a">
       <div class=" card-content">
         <div class="image">
-          <img :src="item.image.content" alt="Illustration" />
+          <img :src="a.image.content as string" alt="Illustration" />
         </div>
         <div class="actu-content">
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.summary }}</p>
+          <h3>{{ a.title }}</h3>
+          <p>{{ a.summary }}</p>
           <div class="keywords">
-            <span v-for="(keyword, kIndex) in item.keywords" :key="kIndex" class="keyword">
+            <span v-for="(keyword, kIndex) in a.keywords" :key="kIndex" class="keyword">
               #{{ keyword }}
             </span>
           </div>
@@ -17,42 +17,28 @@
       </div>
     </div>
   </div>
+  <div v-else>
+    <Article :article=selectedArticle />
+  </div>
 </template>
 
 <script lang="ts">
+import Article from './Article.vue';
 import { _ArticleService } from "../services";
 import { IArticle } from '../interfaces/IArticle';
 import { IFile } from "../interfaces/IFile";
 
 export default {
+  components: {
+    Article,
+  },
   data() {
     let articles: IArticle[] = [];
+    let selectedArticle: IArticle = {} as any;
     return {
       articles,
-      cards: [
-        {
-          title: "Titre 1",
-          summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sit amet eleifend augue, fringilla blandit ligula. Curabitur tempus nisl nisl, eget interdum lacus rhoncus et. Etiam libero eros, ornare sit amet rhoncus sed, dictum ut nulla. Phasellus mollis quis leo vel ultricies. Morbi ultricies tincidunt tortor, at consequat ligula malesuada vel.",
-          image: "https://placehold.co/150",
-          keywords: ["actualité", "info", "top"],
-          showKeywords: false,
-        },
-        {
-          title: "Titre 2",
-          summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sit amet eleifend augue, fringilla blandit ligula. Curabitur tempus nisl nisl, eget interdum lacus rhoncus et. Etiam libero eros, ornare sit amet rhoncus sed, dictum ut nulla. Phasellus mollis quis leo vel ultricies. Morbi ultricies tincidunt tortor, at consequat ligula malesuada vel.",
-          image: "https://placehold.co/150",
-          keywords: ["buzz", "monde", "analyse"],
-          showKeywords: false,
-        },
-        {
-          title: "Titre 3",
-          summary: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut sit amet eleifend augue, fringilla blandit ligula. Curabitur tempus nisl nisl, eget interdum lacus rhoncus et. Etiam libero eros, ornare sit amet rhoncus sed, dictum ut nulla. Phasellus mollis quis leo vel ultricies. Morbi ultricies tincidunt tortor, at consequat ligula malesuada vel.",
-          image: "https://placehold.co/150",
-          keywords: ["breaking", "vuejs", "design"],
-          showKeywords: false,
-        },
-      ],
       ready: false,
+      selectedArticle,
     };
   },
   methods: {
@@ -70,9 +56,6 @@ export default {
       }
       this.ready = true;
       console.log(this.articles);
-    },
-    toggleKeywords(index) {
-      this.cards[index].showKeywords = !this.cards[index].showKeywords;
     },
     setMarginContent(): void {
       const navbar = document.getElementsByClassName('navbar')[0] as HTMLElement;
@@ -106,6 +89,7 @@ export default {
   background-color: #fff;
   display: flex;
   width: 300px;
+  height: 200px;
 }
 
 .card:hover {
@@ -128,7 +112,18 @@ export default {
 }
 
 .actu-content {
+  overflow: hidden;
+  white-space: nowrap;
+  /* Don't forget this one */
+  text-overflow: ellipsis;
   flex: 1;
+}
+
+p.actu-content {
+  overflow: hidden;
+  white-space: nowrap;
+  /* Don't forget this one */
+  text-overflow: ellipsis;
 }
 
 .actu-content h3 {

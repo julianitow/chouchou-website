@@ -1,0 +1,128 @@
+<template>
+  <div class="article-container">
+    <!-- Header Section -->
+    <header v-if="article.image" class="article-header">
+      <img :src="article.image.content" :alt="article.image.name" class="article-banner" />
+    </header>
+
+    <!-- Title and Metadata -->
+    <section class="article-metadata">
+      <h1 class="article-title">{{ article.title }}</h1>
+      <p class="article-summary">{{ article.summary }}</p>
+      <div class="article-info">
+        <span class="article-author">By {{ article.author }}</span>
+        <span class="article-date">{{ formattedDate }}</span>
+      </div>
+      <div class="article-keywords">
+        <span v-for="keyword in article.keywords" :key="keyword" class="article-keyword">
+          #{{ keyword }}
+        </span>
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="article-content">
+      <iframe :srcdoc="article.content" frameborder="0" class="content-iframe"
+        sandbox="allow-same-origin allow-scripts"></iframe>
+    </section>
+  </div>
+</template>
+<style scoped>
+.article-container {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  background-color: #fff;
+}
+
+.article-header {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+}
+
+.article-banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-metadata {
+  padding: 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+.article-title {
+  font-size: 24px;
+  margin: 0;
+  color: #333;
+}
+
+.article-summary {
+  font-size: 16px;
+  margin: 8px 0;
+  color: #666;
+}
+
+.article-info {
+  font-size: 14px;
+  color: #999;
+  margin-bottom: 8px;
+}
+
+.article-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.article-keyword {
+  background-color: #f0f0f0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #555;
+}
+
+.article-content {
+  padding: 16px;
+}
+
+.content-iframe {
+  width: 100%;
+  height: 500px;
+  border: none;
+}
+</style>
+
+<script lang="ts">
+import { defineComponent } from "vue";
+
+export default defineComponent({
+  props: {
+    article: Object,
+  },
+  data() {
+  },
+  mounted() {
+    console.log(this.article);
+    this.setMarginContent();
+  },
+  methods: {
+    setMarginContent(): void {
+      const footer = document.getElementById('footer');
+      if (footer !== null) {
+        footer.style.display = 'none';
+      }
+      const navbar = document.getElementsByClassName('navbar')[0] as HTMLElement;
+      const articleContainer = document.getElementsByClassName('article-container')[0] as HTMLElement;
+      const height = navbar.clientHeight;
+      navbar.classList.remove('hidden');
+      navbar.classList.add('visible');
+      articleContainer.style['margin-top'] = `${height + 10}px`;
+    }
+  }
+});
+</script>
