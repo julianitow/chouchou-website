@@ -34,19 +34,18 @@ export default {
     const mobileNavbar = document.querySelector('.navbar-menu ul');
     this.isMobileNavbar = false;
     navbar.addEventListener('click', (e: Event) => {
-      const targetHref = (e.target as any).href;
-      const hrefArrSlash = targetHref.split('/');
-      if (document.location.href.includes('articles')) {
-        if (hrefArrSlash[hrefArrSlash.length - 1] !== 'articles') {
-          document.location.href = document.location.href.replace('articles', '');
-          document.location.href = document.location.href + targetHref;
+      let targetHref = (e.target as any).href
+      if (targetHref !== undefined) {
+        if (targetHref.includes('articles') && targetHref.includes('#')) {
+          window.location.href = `${(targetHref as string).replace('articles', '')}`;
+        } else {
+          window.location.href = targetHref;
         }
       }
     });
     document.addEventListener('scroll', () => {
       if (mobileNavbar) {
         this.isMobileNavbar = mobileNavbar.classList.contains('--open');
-        console.log(this.isMobileNavbar);
         if (this.isMobileNavbar) {
           this.toggleMenu();
           return;
