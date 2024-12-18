@@ -8,7 +8,7 @@
       <Abilities />
       <Contact />
     </div>
-    <div style="height: 100%;">
+    <div v-else style="height: 100%;">
       <Articles />
     </div>
     <Footer />

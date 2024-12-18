@@ -1,20 +1,21 @@
 <template>
   <div class="article-container">
     <!-- Header Section -->
-    <header v-if="article.image" class="article-header">
+    <header v-if="article?.image" class="article-header">
       <img :src="article.image.content" :alt="article.image.name" class="article-banner" />
     </header>
 
     <!-- Title and Metadata -->
     <section class="article-metadata">
-      <h1 class="article-title">{{ article.title }}</h1>
-      <p class="article-summary">{{ article.summary }}</p>
+      <h1 class="article-title">{{ article?.title }}</h1>
+      <p class="article-summary">{{ article?.summary }}</p>
       <div class="article-info">
-        <span class="article-author">By {{ article.author }}</span>
-        <span class="article-date">{{ formattedDate }}</span>
+        <span class="article-author">By {{ article?.author }}</span>
+        <span class="article-date">jj/mm/yyyy</span>
+        <!--<span class="article-date">{{ formattedDate }}</span>-->
       </div>
       <div class="article-keywords">
-        <span v-for="keyword in article.keywords" :key="keyword" class="article-keyword">
+        <span v-for="keyword in article?.keywords" :key="keyword" class="article-keyword">
           #{{ keyword }}
         </span>
       </div>
@@ -22,7 +23,7 @@
 
     <!-- Content Section -->
     <section class="article-content">
-      <iframe :srcdoc="article.content" frameborder="0" class="content-iframe"
+      <iframe :srcdoc="article?.content" frameborder="0" class="content-iframe"
         sandbox="allow-same-origin allow-scripts"></iframe>
     </section>
   </div>
@@ -107,7 +108,6 @@ export default defineComponent({
   data() {
   },
   mounted() {
-    console.log(this.article);
     this.setMarginContent();
   },
   methods: {

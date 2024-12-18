@@ -1,24 +1,29 @@
 <template>
-  <div class="cards-container" v-if="selectedArticle.title === undefined">
-    <div class="card" v-for="(a, index) in articles" :key="index" @click="selectedArticle = a">
-      <div class=" card-content">
-        <div class="image">
-          <img :src="a.image.content as string" alt="Illustration" />
-        </div>
-        <div class="actu-content">
-          <h3>{{ a.title }}</h3>
-          <p>{{ a.summary }}</p>
-          <div class="keywords">
-            <span v-for="(keyword, kIndex) in a.keywords" :key="kIndex" class="keyword">
-              #{{ keyword }}
-            </span>
+  <div id="container">
+    <div class="cards-container" v-if="selectedArticle.title === undefined && ready === true">
+      <div class="card" v-for="(a, index) in articles" :key="index" @click="selectedArticle = a">
+        <div class=" card-content">
+          <div class="image">
+            <img :src="a.image.content as string" alt="Illustration" />
+          </div>
+          <div class="actu-content">
+            <h3>{{ a.title }}</h3>
+            <p>{{ a.summary }}</p>
+            <div class="keywords">
+              <span v-for="(keyword, kIndex) in a.keywords" :key="kIndex" class="keyword">
+                #{{ keyword }}
+              </span>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-  <div v-else>
-    <Article :article=selectedArticle />
+    <div v-else-if="selectedArticle.title !== undefined && ready === true">
+      <Article :article=selectedArticle />
+    </div>
+    <div v-else class="cards-container">
+      <LoadingSpinner />
+    </div>
   </div>
 </template>
 
@@ -27,10 +32,12 @@ import Article from './Article.vue';
 import { _ArticleService } from "../services";
 import { IArticle } from '../interfaces/IArticle';
 import { IFile } from "../interfaces/IFile";
+import LoadingSpinner from '../components/Loading-spinner.vue';
 
 export default {
   components: {
     Article,
+    LoadingSpinner,
   },
   data() {
     let articles: IArticle[] = [];
@@ -59,14 +66,14 @@ export default {
     },
     setMarginContent(): void {
       const navbar = document.getElementsByClassName('navbar')[0] as HTMLElement;
-      const cardsContainer = document.getElementsByClassName('cards-container')[0] as HTMLElement;
+      const cardsContainer = document.getElementById('container') as HTMLElement;
       const height = navbar.clientHeight;
       cardsContainer.style['margin-top'] = `${height + 10}px`;
     }
   },
   mounted() {
-    this.setMarginContent();
     this.fetchArticles();
+    this.setMarginContent();
   }
 };
 </script>
@@ -104,26 +111,31 @@ export default {
   gap: 16px;
 }
 
+.image {
+  flex: 0 0 150px;
+  height: 100%;
+}
+
 .image img {
-  width: 150px;
-  height: 150px;
-  border-radius: 4px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
 .actu-content {
-  overflow: hidden;
-  white-space: nowrap;
-  /* Don't forget this one */
-  text-overflow: ellipsis;
-  flex: 1;
+  height: inherit;
 }
 
-p.actu-content {
+.actu-content p {
+  font-size: 0.9em;
+  color: #555;
+  margin: 0;
   overflow: hidden;
-  white-space: nowrap;
-  /* Don't forget this one */
   text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  /* Nombre de lignes visibles */
+  -webkit-box-orient: vertical;
 }
 
 .actu-content h3 {
