@@ -33,6 +33,10 @@ export default {
     const navbar = document.getElementsByClassName('navbar')[0];
     const mobileNavbar = document.querySelector('.navbar-menu ul');
     this.isMobileNavbar = false;
+    if (window.location.href.includes('articles')) {
+      navbar.classList.add('visible');
+      navbar.classList.remove('hidden');
+    }
     navbar.addEventListener('click', (e: Event) => {
       let targetHref = (e.target as any).href
       if (targetHref !== undefined) {
