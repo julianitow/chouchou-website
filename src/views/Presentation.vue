@@ -1,28 +1,39 @@
 <template>
   <div id="presentation">
     <div class="container">
-    <div class="left">
-      <img  class="img" src="/assets/img/cyriel.jpg" alt="Avocat">
-      <div class="quote">
-        "Maître Cyriel JAGER, Avocate au Barreau de PARIS, intervient à tous les stades de la procédure pénale et administrative dans toute la France afin de vous assister ou vous représenter devant les différentes juridictions."
+      <div class="left">
+        <img class="img" src="/assets/img/cyriel.jpg" alt="Avocat">
+        <div class="quote">
+          "Maître Cyriel JAGER, Avocate au Barreau de PARIS, intervient à tous les stades de la procédure pénale et
+          administrative dans toute la France afin de vous assister ou vous représenter devant les différentes
+          juridictions."
+        </div>
+      </div>
+      <div class="right">
+        <h2 style="padding-left: 50px;">MAÎTRE JAGER</h2>
+        <p class="content">
+          Titulaire d’une licence ainsi que d’un Master I « Carrière judiciaire et sciences criminelles » obtenus à
+          l’Université PARIS II - Panthéon Assas, Maître JAGER est également diplômée d’un Master II « Droit pénal
+          fondamental et pratique du Droit pénal » de l’Université Paris-Saclay.
+
+          Elle obtient également le Certificat d’Aptitude à la Profession d’Avocat au sein de la Haute École des Avocats
+          Conseil (HEDAC), avec mention Bien dans le module approfondi de pratique professionnelle (MAAP) « Défense
+          pénale et pénale des affaires ».
+          <br><br>
+          Maître JAGER a bénéficié de prestigieuses expériences professionnelles, notamment au sein de l’Agence
+          Française Anti-corruption (AFA), auprès du parquet des mineurs (P4) du Tribunal judiciaire de PARIS ainsi que
+          dans la section J2 de la JIRS-JUNALCO du parquet de PARIS, intervenant en matière de criminalité organisée
+          financière.
+
+          Forte de ses expériences au sein de cabinets d’avocats renommés, elle a développé une pratique solide du droit
+          pénal et du droit routier.
+        </p>
+        <p style="font-weight: bold; padding-top: 0;" class="content">
+          Maître JAGER exerce exclusivement en droit pénal, en droit routier ainsi que dans le contentieux du permis à
+          points, sur l’intégralité du territoire français.
+        </p>
       </div>
     </div>
-    <div class="right">
-      <h2 style="padding-left: 50px;">MAÎTRE JAGER</h2>
-      <p class="content">
-        Titulaire d’une licence ainsi que d’un Master I « Carrière judiciaire et sciences criminelles » obtenus à l’Université PARIS II - Panthéon Assas, Maître JAGER est également diplômée d’un Master II « Droit pénal fondamental et pratique du Droit pénal » de l’Université Paris-Saclay. 
-
-        Elle obtient également le Certificat d’Aptitude à la Profession d’Avocat au sein de la Haute École des Avocats Conseil (HEDAC), avec mention Bien dans le module approfondi de pratique professionnelle (MAAP) « Défense pénale et pénale des affaires ».
-        <br><br>
-        Maître JAGER a bénéficié de prestigieuses expériences professionnelles, notamment au sein de l’Agence Française Anti-corruption (AFA), auprès du parquet des mineurs (P4) du Tribunal judiciaire de PARIS ainsi que dans la section J2 de la JIRS-JUNALCO du parquet de PARIS, intervenant en matière de criminalité organisée financière.
-
-        Forte de ses expériences au sein de cabinets d’avocats renommés, elle a développé une pratique solide du droit pénal et du droit routier. 
-      </p>
-      <p style="font-weight: bold; padding-top: 0;" class="content">
-        Maître JAGER exerce exclusivement en droit pénal, en droit routier ainsi que dans le contentieux du permis à points, sur l’intégralité du territoire français.
-      </p>
-    </div>
-  </div>
   </div>
 </template>
 
@@ -33,23 +44,6 @@ export default {
 </script>
 
 <style scoped>
-
-.presentation {
-  color: #333;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 20px;
-  background-color: #f9f9f9;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  display: flex;
-  flex-direction: row;
-  max-width: 1200px;
-  margin: 20px;
-  background-color: #fff;
-  border: 1px solid #ddd;
-}
-
 .img {
   width: 80%;
 }
@@ -75,7 +69,6 @@ export default {
 .left img {
   max-width: 100%;
   height: auto;
-  border-radius: 5px;
 }
 
 .right {
@@ -131,7 +124,8 @@ export default {
     padding-bottom: 20px;
   }
 
-  .left, .right {
+  .left,
+  .right {
     padding: 10px;
   }
 
@@ -163,5 +157,4 @@ export default {
     }
   }
 }
-
 </style>

@@ -5,7 +5,7 @@
     <div v-if="$route.path !== '/articles'">
       <Header />
       <Presentation />
-      <Abilities />
+      <Ability v-for="(ability, index) in abilities" :key="index" :ability="ability" :index="index" />
       <Contact />
     </div>
     <div v-else style="height: 100%;">
@@ -17,17 +17,51 @@
 
 <script lang="ts">
 import Navbar from './components/Navbar.vue';
-import Abilities from './views/Abilities.vue';
+import Ability from './views/Ability.vue';
 import Articles from './views/Articles.vue';
 import Header from './views/Header.vue';
 import Footer from './views/Footer.vue';
 import Presentation from './views/Presentation.vue';
 import Contact from './views/Contact.vue';
 
+import { IContent } from './interfaces';
+
 enum KEY { Escape = 'Escape' }
 
 export default {
   name: 'App',
+  data(): any {
+    const presentation: IContent = {
+      title: 'Presentation',
+      content: 'Content of presentation',
+      image: {
+        filename: '',
+        content: '',
+      }
+    };
+    const roadsRights: IContent = {
+      title: 'Droit Routier',
+      content: 'Content of droit routier',
+      image: {
+        filename: '',
+        content: '',
+      }
+    };
+
+    const penalRights: IContent = {
+      title: 'Droit Pénal',
+      content: 'Content of droit pénal',
+      image: {
+        filename: '',
+        content: '',
+      }
+    };
+    const abilities = [roadsRights, penalRights];
+    return {
+      presentation,
+      abilities,
+    }
+  },
   mounted() {
     document.addEventListener('touchend', (e: TouchEvent) => {
       if (!e.target) return;
@@ -45,10 +79,18 @@ export default {
       }
     });
   },
+  methods: {
+    fetchData(): void {
+      this.mockData();
+    },
+    mockData(): void {
+
+    }
+  },
   components: {
     Navbar,
     Header,
-    Abilities,
+    Ability,
     Articles,
     Footer,
     Presentation,
