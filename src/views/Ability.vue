@@ -2,24 +2,11 @@
   <div id="abilities">
     <div class="container" :class="{ reverse: index! % 2 !== 0 }">
       <div class="left">
-        <h2 style="padding-left: 50px;">DROIT ROUTIER</h2>
-        <p class="content">
-          Dans le domaine complexe et souvent méconnu du droit routier, Maître Cyriel JAGER se distingue par une
-          expertise approfondie et une approche personnalisée pour défendre les conducteurs face aux aléas juridiques.
-          Avec une formation d'excellence et une expérience solide, elle met en œuvre des stratégies de défense adaptées
-          à chaque dossier, qu'il s'agisse d'excès de vitesse, de conduite sous l'influence de substances, d'accidents
-          ou de pertes de points de permis. Consciente des enjeux pour ses clients, Maître JAGER privilégie une relation
-          de confiance fondée sur une écoute attentive et des conseils éclairés.
-          <br><br>
-          Son cabinet offre un accompagnement complet en droit routier, couvrant à la fois les aspects pénaux et
-          administratifs des infractions. Qu'il s'agisse de représenter des auteurs ou des victimes d'infractions
-          routières, ou d'intervenir pour la suspension, l'invalidation ou la restitution de permis, Maître JAGER agit
-          avec professionnalisme, détermination et humanité pour protéger les droits de ses clients à chaque étape de
-          leur procédure.
-        </p>
+        <h2 style="padding-left: 50px;">{{ ability?.name }}</h2>
+        <div v-html="ability?.content" class="content"></div>
       </div>
       <div class="right">
-        <img class="img" src="/assets/img/roads-rights.jpg" alt="Avocat">
+        <img class="img" :src="ability?.image.content" :alt="ability?.image.name">
       </div>
     </div>
   </div>

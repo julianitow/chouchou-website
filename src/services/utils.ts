@@ -1,0 +1,11 @@
+import { IFile } from "../interfaces";
+
+export namespace Utils {
+  export function toImage(file: IFile): string {
+    const arrayBuffer = new Uint8Array((file.content as any).data);
+    const filenameSplit = file.name.split(".");
+    const imageFormat = filenameSplit[filenameSplit.length - 1];
+    const blob = new Blob([arrayBuffer], { type: `image/${imageFormat}` });
+    return URL.createObjectURL(blob);
+  }
+}

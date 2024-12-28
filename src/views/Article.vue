@@ -23,8 +23,7 @@
 
     <!-- Content Section -->
     <section class="article-content">
-      <iframe :srcdoc="article?.content" frameborder="0" class="content-iframe"
-        sandbox="allow-same-origin allow-scripts"></iframe>
+      <div v-html="article?.content"></div>
     </section>
   </div>
 </template>
@@ -88,7 +87,11 @@
 }
 
 .article-content {
+  color: black;
   padding: 16px;
+  overflow: visible;
+  word-wrap: break-word;
+  white-space: normal;
 }
 
 .content-iframe {

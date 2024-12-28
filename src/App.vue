@@ -5,7 +5,8 @@
     <div v-if="$route.path !== '/articles'">
       <Header />
       <Presentation />
-      <Ability v-for="(ability, index) in abilities" :key="index" :ability="ability" :index="index" />
+      <Ability v-if="ready" v-for="(ability, index) in abilities" :key="index" :ability="ability" :index="index" />
+      <LoadingSpinner v-else-if="!ready" style="margin: auto;" />
       <Contact />
     </div>
     <div v-else style="height: 100%;">
@@ -17,6 +18,8 @@
 
 <script lang="ts">
 import Navbar from './components/Navbar.vue';
+import LoadingSpinner from './components/Loading-spinner.vue';
+
 import Ability from './views/Ability.vue';
 import Articles from './views/Articles.vue';
 import Header from './views/Header.vue';
@@ -24,7 +27,10 @@ import Footer from './views/Footer.vue';
 import Presentation from './views/Presentation.vue';
 import Contact from './views/Contact.vue';
 
+
 import { IContent } from './interfaces';
+
+import { _AbilityService, Utils } from './services';
 
 enum KEY { Escape = 'Escape' }
 
@@ -35,34 +41,18 @@ export default {
       title: 'Presentation',
       content: 'Content of presentation',
       image: {
-        filename: '',
+        name: '',
         content: '',
       }
     };
-    const roadsRights: IContent = {
-      title: 'Droit Routier',
-      content: 'Content of droit routier',
-      image: {
-        filename: '',
-        content: '',
-      }
-    };
-
-    const penalRights: IContent = {
-      title: 'Droit Pénal',
-      content: 'Content of droit pénal',
-      image: {
-        filename: '',
-        content: '',
-      }
-    };
-    const abilities = [roadsRights, penalRights];
     return {
       presentation,
-      abilities,
+      abilities: [],
+      ready: false,
     }
   },
   mounted() {
+    this.fetchData();
     document.addEventListener('touchend', (e: TouchEvent) => {
       if (!e.target) return;
       if ((e.target as HTMLElement).style.display) {
@@ -80,15 +70,17 @@ export default {
     });
   },
   methods: {
-    fetchData(): void {
-      this.mockData();
+    async fetchData(): Promise<void> {
+      this.abilities = await _AbilityService.fetchAll(true);
+      for (const a of this.abilities) {
+        a.image.content = Utils.toImage(a.image);
+      }
+      this.ready = true;
     },
-    mockData(): void {
-
-    }
   },
   components: {
     Navbar,
+    LoadingSpinner,
     Header,
     Ability,
     Articles,

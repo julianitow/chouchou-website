@@ -29,9 +29,8 @@
 
 <script lang="ts">
 import Article from './Article.vue';
-import { _ArticleService } from "../services";
+import { _ArticleService, Utils } from "../services";
 import { IArticle } from '../interfaces/IArticle';
-import { IFile } from "../interfaces/IFile";
 import LoadingSpinner from '../components/Loading-spinner.vue';
 
 export default {
@@ -49,17 +48,10 @@ export default {
     };
   },
   methods: {
-    toImage(file: IFile): string {
-      const arrayBuffer = new Uint8Array((file.content as any).data);
-      const filenameSplit = file.name.split('.');
-      const imageFormat = filenameSplit[filenameSplit.length - 1];
-      const blob = new Blob([arrayBuffer], { type: `image/${imageFormat}` });
-      return URL.createObjectURL(blob);
-    },
     async fetchArticles(): Promise<void> {
       this.articles = await _ArticleService.fetchAll();
       for (const a of this.articles) {
-        a.image.content = this.toImage(a.image);
+        a.image.content = Utils.toImage(a.image);
       }
       this.ready = true;
       console.log(this.articles);
