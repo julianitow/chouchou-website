@@ -3,7 +3,7 @@
   <nav class="navbar hidden">
     <div class="navbar-logo"><router-link class="logo" to="/"><img class="logo" src="/assets/logo.svg"></router-link>
     </div>
-    <div class="navbar-brand"><a href="#header">Maître Jager [DEV] </a></div>
+    <div class="navbar-brand"><a href="#header">Maître Jager</a></div>
     <div class="navbar-menu">
       <ul>
         <li><a href="#presentation">Présentation</a></li>
@@ -28,9 +28,11 @@
 </template>
 
 <script lang="ts">
+let navbar: HTMLDivElement | undefined = undefined;
+
 export default {
   mounted() {
-    const navbar = document.getElementsByClassName('navbar')[0];
+    navbar = document.getElementsByClassName('navbar')[0] as HTMLDivElement;
     const mobileNavbar = document.querySelector('.navbar-menu ul');
     this.isMobileNavbar = false;
     if (window.location.href.includes('articles')) {
@@ -71,7 +73,8 @@ export default {
   },
   methods: {
     toggleMenu() {
-      const navbarMenu = document.querySelector('.navbar-menu ul');
+      const navbarMenu = document.querySelector('.navbar-menu ul') as HTMLDivElement;
+      navbarMenu.style.marginTop = `0px`;
       if (!navbarMenu) return;
       navbarMenu.classList.toggle('show');
       navbarMenu.classList.toggle('--open');
@@ -214,9 +217,21 @@ a {
     position: absolute;
     left: 0;
     width: 100%;
-    padding-top: 45px;
+    margin-top: 35px !important;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     box-sizing: border-box;
+  }
+
+  .navbar.hidden a {
+    color: black;
+  }
+
+  .navbar-brand a {
+    color: white !important;
+  }
+
+  .navbar.visible a {
+    color: black !important;
   }
 
   .navbar-menu ul.show {
