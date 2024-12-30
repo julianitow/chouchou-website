@@ -64,6 +64,7 @@ export default {
   justify-content: center;
   align-items: center;
   padding: 20px;
+  position: relative;
 }
 
 .left img {
@@ -95,7 +96,7 @@ export default {
   border-radius: 5px;
   font-style: italic;
   position: absolute;
-  margin-top: 40%;
+  margin-top: 80%;
   margin-left: 20%;
 }
 
