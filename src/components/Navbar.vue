@@ -144,7 +144,7 @@ a {
 
 .navbar-menu {
   display: flex;
-  justify-content: center;
+  justify-content: right;
 }
 
 .navbar-menu ul {
@@ -159,6 +159,7 @@ a {
 }
 
 .navbar-menu ul li a {
+  font-family: 'Quicksand', serif;
   text-decoration: none;
   position: relative;
   color: black;

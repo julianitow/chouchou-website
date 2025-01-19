@@ -46,9 +46,22 @@ export default {
 }
 
 @keyframes bounce {
-	0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-	40% {transform: translateY(-30px);}
-	60% {transform: translateY(-15px);}
+
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-30px);
+  }
+
+  60% {
+    transform: translateY(-15px);
+  }
 }
 
 #header {
@@ -65,7 +78,8 @@ export default {
 
 #home {
   width: 100%;
-  height: 800px; /* Définir une hauteur spécifique */
+  height: 800px;
+  /* Définir une hauteur spécifique */
   box-sizing: border-box;
   padding: 20px;
   background-color: #fff;
@@ -101,8 +115,9 @@ export default {
   stroke-width: 2px;
 }
 
-.subtitle, .location {
-  font-family: 'Arial', sans-serif;
+.subtitle,
+.location {
+  font-family: 'Quicksand', sans-serif;
   font-size: 18px;
   margin: 5px 0;
   letter-spacing: 0.1em;
@@ -133,11 +148,16 @@ export default {
 }
 
 .divider {
-  width: 1px; /* Largeur du trait */
-  height: 50%; /* Hauteur du trait */
-  background-color: #ccc; /* Couleur du trait */
-  margin: auto; /* Centrage horizontal */
-  opacity: 0.6; /* Opacité */
+  width: 1px;
+  /* Largeur du trait */
+  height: 50%;
+  /* Hauteur du trait */
+  background-color: #ccc;
+  /* Couleur du trait */
+  margin: auto;
+  /* Centrage horizontal */
+  opacity: 0.6;
+  /* Opacité */
 }
 
 @media (max-width: 768px) {
@@ -146,24 +166,30 @@ export default {
   }
 
   .title {
-    font-size: 40px; /* Reduced font size */
+    font-size: 40px;
+    /* Reduced font size */
   }
 
-  .subtitle, .location {
-    font-size: 14px; /* Reduced font size */
+  .subtitle,
+  .location {
+    font-size: 14px;
+    /* Reduced font size */
   }
 
   .logo {
-    width: 120px; /* Reduced logo size */
+    width: 120px;
+    /* Reduced logo size */
     margin-bottom: 15px;
   }
 
   .caret {
-    bottom: 10px; /* Adjusted for better visibility */
+    bottom: 10px;
+    /* Adjusted for better visibility */
   }
 
   .header {
-    padding: 10px; /* Reduced padding */
+    padding: 10px;
+    /* Reduced padding */
   }
 
   .divider {

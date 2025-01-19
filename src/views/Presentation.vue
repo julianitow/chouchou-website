@@ -96,7 +96,7 @@ export default {
   border-radius: 5px;
   font-style: italic;
   position: absolute;
-  margin-top: 80%;
+  margin-top: 100%;
   margin-left: 20%;
 }
 

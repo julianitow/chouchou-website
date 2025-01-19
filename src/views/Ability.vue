@@ -3,7 +3,9 @@
     <div class="container" :class="{ reverse: index! % 2 !== 0 }">
       <div class="left">
         <h2 style="padding-left: 50px;">{{ ability?.name }}</h2>
-        <div v-html="ability?.content" class="content"></div>
+        <section class="ability-content">
+          <div v-html="sanitizedContent" class="content"></div>
+        </section>
       </div>
       <div class="right">
         <img class="img" :src="ability?.image.content" :alt="ability?.image.name">
@@ -24,6 +26,11 @@ export default defineComponent({
   },
   mounted() {
     console.log(this.ability);
+  },
+  computed: {
+    sanitizedContent() {
+      return this.ability?.content.replace(/&nbsp;/g, ' ');
+    },
   }
 });
 </script>
@@ -31,11 +38,14 @@ export default defineComponent({
 <style scoped>
 .container {
   display: flex;
-  flex-direction: row;
+  flex-wrap: wrap;
+  /* Permet aux éléments de se répartir sur plusieurs lignes si nécessaire */
   margin: 20px;
   background-color: #fff;
   border: 1px solid #ddd;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  /* Empêche les débordements indésirables */
 }
 
 .container.reverse {
@@ -56,6 +66,7 @@ export default defineComponent({
 .left img {
   max-width: 100%;
   height: auto;
+  object-fit: cover;
 }
 
 .left {
@@ -65,6 +76,7 @@ export default defineComponent({
   align-items: flex-start;
   justify-content: flex-start;
   padding: 20px;
+  max-width: inherit;
 }
 
 .left h2 {
@@ -77,6 +89,16 @@ export default defineComponent({
   font-size: 16px;
   line-height: 1.6;
   color: #555;
+  overflow: visible;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.ability-content {
+  color: black;
+  overflow: visible;
+  word-wrap: break-word;
+  white-space: normal;
 }
 
 @media (max-width: 768px) {
