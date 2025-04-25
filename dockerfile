@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
-RUN npm run build --mode production
+RUN npm run build -- --mode production
 
 # RUN
 FROM nginx:stable-alpine as production-stage
