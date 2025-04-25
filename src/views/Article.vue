@@ -89,9 +89,32 @@
 .article-content {
   color: black;
   padding: 16px;
-  overflow: visible;
-  word-wrap: break-word;
-  white-space: normal;
+  max-width: 100%;
+}
+
+.article-content :deep(*) {
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+  white-space: normal !important;
+  word-spacing: normal !important;
+  hyphens: none !important;
+  /* Pas de césure automatique */
+}
+
+.article-content :deep(p),
+.article-content :deep(li) {
+  margin-bottom: 1em;
+  text-align: justify;
+}
+
+.article-content :deep(ul) {
+  padding-left: 20px;
+  margin-bottom: 1em;
+}
+
+.article-content :deep(h3),
+.article-content :deep(h4) {
+  margin: 1em 0;
 }
 
 .content-iframe {

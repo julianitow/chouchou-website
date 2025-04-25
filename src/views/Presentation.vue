@@ -29,8 +29,8 @@
           pénal et du droit routier.
         </p>
         <p style="font-weight: bold; padding-top: 0;" class="content">
-          Maître JAGER exerce exclusivement en droit pénal, en droit routier ainsi que dans le contentieux du permis à
-          points, sur l’intégralité du territoire français.
+          Avocate collaboratrice au sein du cabinet KIRMEN & LEFEBVRE, Maître JAGER exerce exclusivement en droit pénal,
+          en droit routier ainsi que dans le contentieux du permis à points, sur l’intégralité du territoire français.
         </p>
       </div>
     </div>

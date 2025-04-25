@@ -52,6 +52,7 @@ export default {
       this.articles = await _ArticleService.fetchAll();
       for (const a of this.articles) {
         a.image.content = Utils.toImage(a.image);
+        a.content = a.content.replace('&nbsp', ' ');
       }
       this.ready = true;
       console.log(this.articles);
@@ -79,16 +80,29 @@ export default {
   justify-content: center;
 }
 
+
 .card {
   border: 1px solid #ccc;
   padding: 16px;
-  max-width: 400px;
+  min-width: 400px;
+  max-width: 500px;
   cursor: pointer;
   transition: box-shadow 0.3s ease;
   background-color: #fff;
   display: flex;
-  width: 300px;
-  height: 200px;
+  /* Increased from 300px */
+  height: 250px;
+  /* Increased from 200px */
+  overflow: hidden;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  /* Changed from center to allow content to flow from top */
+  gap: 16px;
+  height: 100%;
 }
 
 .card:hover {
@@ -96,17 +110,6 @@ export default {
   transform: translateY(-4px);
 }
 
-.card-content {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 16px;
-}
-
-.image {
-  flex: 0 0 150px;
-  height: 100%;
-}
 
 .image img {
   width: 100%;
@@ -114,36 +117,46 @@ export default {
   object-fit: cover;
 }
 
-.actu-content {
-  height: inherit;
+.image {
+  flex: 0 0 150px;
+  height: 100%;
 }
 
-.actu-content p {
-  font-size: 0.9em;
-  color: #555;
-  margin: 0;
+.actu-content {
+  height: inherit;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  /* Nombre de lignes visibles */
-  -webkit-box-orient: vertical;
 }
 
 .actu-content h3 {
   color: black;
   font-size: 1.2em;
   margin: 0 0 8px;
+  width: 100%;
+  /* Ensure title takes full width */
+  word-wrap: break-word;
+  /* Allow long words to break */
 }
 
 .actu-content p {
   font-size: 0.9em;
+  text-align: justify;
   color: #555;
   margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  /* Increased number of visible lines */
+  -webkit-box-orient: vertical;
+  flex: 1;
 }
 
 .keywords {
-  margin-top: 8px;
+  display: none;
+  /* Hide keywords */
 }
 
 .keyword {
