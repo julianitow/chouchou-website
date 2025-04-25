@@ -2,7 +2,7 @@
 <template>
   <div id="app">
     <Navbar />
-    <div v-if="$route.path !== '/articles'">
+    <div v-if="$route.path !== '/articles'" id="container">
       <Header />
       <Presentation />
       <Ability v-if="ready" v-for="(ability, index) in abilities" :key="index" :ability="ability" :index="index" />
@@ -31,6 +31,7 @@ import Contact from './views/Contact.vue';
 import { IContent } from './interfaces';
 
 import { _AbilityService, Utils } from './services';
+import * as utils from './utils';
 
 enum KEY { Escape = 'Escape' }
 
@@ -68,6 +69,7 @@ export default {
         }
       }
     });
+    utils.setContainerPadding();
   },
   methods: {
     async fetchData(): Promise<void> {
