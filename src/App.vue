@@ -2,15 +2,17 @@
 <template>
   <div id="app">
     <Navbar />
-    <div v-if="$route.path !== '/articles'" id="container">
-      <Header />
-      <Presentation />
-      <Ability v-if="ready" v-for="(ability, index) in abilities" :key="index" :ability="ability" :index="index" />
-      <LoadingSpinner v-else-if="!ready" style="margin: auto;" />
-      <Contact />
-    </div>
-    <div v-else style="height: 100%;">
-      <Articles />
+    <div id="page-content">
+      <div v-if="$route.path !== '/articles'" id="container">
+        <Header />
+        <Presentation />
+        <Ability v-if="ready" v-for="(ability, index) in abilities" :key="index" :ability="ability" :index="index" />
+        <LoadingSpinner v-else-if="!ready" style="margin: auto;" />
+        <Contact />
+      </div>
+      <div v-else style="height: 100%;">
+        <Articles />
+      </div>
     </div>
     <Footer />
   </div>
@@ -31,7 +33,6 @@ import Contact from './views/Contact.vue';
 import { IContent } from './interfaces';
 
 import { _AbilityService, Utils } from './services';
-import * as utils from './utils';
 
 enum KEY { Escape = 'Escape' }
 
@@ -69,7 +70,6 @@ export default {
         }
       }
     });
-    utils.setContainerPadding();
   },
   methods: {
     async fetchData(): Promise<void> {
@@ -138,4 +138,20 @@ body {
   line-height: 1.6;
   color: #323232;
 }
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#page-content {
+  flex: 1; /* prend toute la place disponible */
+}
+
 </style>

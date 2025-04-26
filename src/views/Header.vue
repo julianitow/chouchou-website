@@ -17,6 +17,7 @@
 </template>
 
 <script>
+import * as utils from '../utils';
 export default {
   name: 'Header',
   methods: {

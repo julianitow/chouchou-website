@@ -1,139 +1,118 @@
-<!-- src/views/Home.vue -->
 <template>
-  <div class="popup" id="notice-popup">
-    <div class="popup-content">
-      <span class="close" @click="closePopup('notice-popup')">&times;</span>
-      <div><Legal/></div>
+  <footer class="footer">
+    <div class="footer-content">
+      <p>Contact : <a href="mailto:contact@cabinet-jager.avocat.fr">contact@cabinet-jager.avocat.fr</a></p>
+      <p>Adresse : 87 rue Turenne, 75003 Paris, France</p>
+      <p>© 2024 Cabinet Jager. Tous droits réservés.</p>
+      <div class="footer-links">
+        <a @click.prevent="openPopup('notice-popup')">Mentions légales</a> - 
+        <a @click.prevent="openPopup('terms-popup')">Conditions Générales</a> - 
+        <a @click.prevent="openPopup('rgpd-popup')">Confidentialité</a>
+      </div>
     </div>
-  </div>
-  <div class="popup" id="terms-popup">
-    <div class="popup-content">
-      <span class="close" @click="closePopup('terms-popup')">&times;</span>
-      <div><Terms/></div>
+
+    <!-- Popups -->
+    <div v-for="popup in popups" :key="popup.id" :id="popup.id" class="popup" v-show="popup.visible">
+      <div class="popup-content">
+        <span class="close" @click="closePopup(popup.id)">&times;</span>
+        <component :is="popup.component" />
+      </div>
     </div>
-  </div>
-  <div class="popup" id="rgpd-popup">
-    <div class="popup-content">
-      <span class="close" @click="closePopup('rgpd-popup')">&times;</span>
-      <div><RGPD/></div>
-    </div>
-  </div>
-  <div id="footer">
-      <footer class="footer">
-        <div class="footer-content">
-          <p style="color: white;">Contact: contact@cabinet-jager.avocat.fr</p>
-          <p style="color: white;">Adresse: 87 rue Turenne, 75003 Paris, France</p>
-          <p style="color: white;">© 2024 Cabinet Jager. Tous droits réservés.</p>
-          <p><a @click="openPopup('notice-popup')">Mentions légales</a> - <a @click="openPopup('terms-popup')">Conditions Générales</a> - <a @click="openPopup('rgpd-popup')">Confidentialité</a></p>
-        </div>
-      </footer>
-    </div>
-  </template>
-  
-  <script>
-import { RouterLink } from 'vue-router';
+  </footer>
+</template>
+
+<script lang="ts">
+import { defineComponent, reactive } from 'vue';
 import Legal from './Legals/Notice.vue';
-import Terms from './Legals/TermsAndConditions.vue'
+import Terms from './Legals/TermsAndConditions.vue';
 import RGPD from './Legals/RGPD.vue';
 
-export default {
-    name: 'Footer',
-    components: {
-      Legal,
-      Terms,
-      RGPD,
-    },
-    methods: {
-      openPopup(popupId) {
-        document.getElementById(popupId).style.display = 'flex';
-      },
-      closePopup(popupId) {
-        document.getElementById(popupId).style.display = 'none';
-      }
-    }
-  };
-  </script>
-  
-  <style scoped>
+export default defineComponent({
+  name: 'Footer',
+  components: {
+    Legal,
+    Terms,
+    RGPD,
+  },
+  setup() {
+    const popups = reactive([
+      { id: 'notice-popup', component: Legal, visible: false },
+      { id: 'terms-popup', component: Terms, visible: false },
+      { id: 'rgpd-popup', component: RGPD, visible: false },
+    ]);
+
+    const openPopup = (id: string) => {
+      const popup = popups.find(p => p.id === id);
+      if (popup) popup.visible = true;
+    };
+
+    const closePopup = (id: string) => {
+      const popup = popups.find(p => p.id === id);
+      if (popup) popup.visible = false;
+    };
+
+    return { popups, openPopup, closePopup };
+  }
+});
+</script>
+
+<style scoped>
+.footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  width: 100%;
+  padding: 20px;
+}
+
+.footer-content p,
+.footer-links a {
+  font-size: 14px;
+  margin: 5px 0;
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links {
+  margin-top: 10px;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Popups */
 .popup {
-  display: none; /* Hidden by default */
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 100%; /* Full height to cover the entire screen */
+  height: 100%;
   background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 3;
-  overflow: hidden; /* Prevent scrolling on the popup itself */
+  z-index: 999;
 }
 
 .popup-content {
-  background-color: #fff;
   color: black;
+  background: white;
   padding: 20px;
   border-radius: 8px;
   width: 80%;
-  max-width: 1200px;
-  max-height: 90%; /* Limit the height of the popup content */
-  overflow-y: auto; /* Enable vertical scrolling within the popup */
-  text-align: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  max-height: 90%;
+  overflow-y: auto;
   position: relative;
-  text-align: justify;
-}
-
-.popup-content h2 {
-  margin-top: 0;
-}
-
-.popup-content p {
-  text-align: left;
 }
 
 .close {
-  position: sticky;
+  position: absolute;
   top: 10px;
-  margin-left: 95%;
-  font-size: 20px;
+  right: 15px;
+  font-size: 24px;
   cursor: pointer;
 }
-
-a {
-  font-size: 14px;
-  text-decoration: underline;
-  cursor: pointer;
-  color: #fff;
-}
-
-#footer {
-  position: fixed;
-  bottom: 0;
-  width: 100%;
-}
-
-.footer {
-  background-color: #333;
-  color: #fff;
-  text-align: center;
-  width: 100%;
-  position: relative;
-}
-
-.footer-content {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-.no-scroll {
-  overflow: hidden;
-}
-
-  
-  @media (max-width: 768px) {
-
-  }
-  </style>
-  
+</style>
