@@ -33,8 +33,6 @@ import { _ArticleService, Utils } from "../services";
 import { IArticle } from '../interfaces/IArticle';
 import LoadingSpinner from '../components/Loading-spinner.vue';
 
-import * as utils from '../utils';
-
 export default {
   components: {
     Article,
