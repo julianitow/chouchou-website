@@ -24,9 +24,6 @@ export default defineComponent({
     ability: Object,
     index: Number,
   },
-  mounted() {
-    console.log(this.ability);
-  },
   computed: {
     sanitizedContent() {
       return this.ability?.content.replace(/&nbsp;/g, ' ');
