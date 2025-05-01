@@ -2,7 +2,7 @@
   <div id="presentation" v-if="presentation">
     <div class="container">
       <div class="left">
-        <img class="img" :src="presentation.image.content as any" :alt="presentation.image.name">
+        <img class="img" @load="onImageLoaded" :src="presentation.image.content as any" :alt="presentation.image.name">
         <div class="quote">
           {{ presentation.quote }}
         </div>
@@ -35,6 +35,14 @@ export default {
       this.presentation.image.content = Utils.toImage(this.presentation.image);
       this.ready = true;
     },
+    async onImageLoaded(): Promise<void> {
+      const qualityImageBuffer = await _PresentationService.fetchImage(this.presentation?.id);
+      const imgElement = document.getElementById(`img-${this.presentation?.id}`);
+      if (imgElement !== null) {
+        const image = Utils.bufferToImage(qualityImageBuffer, 'png');
+        imgElement.setAttribute('src', image);
+      }
+    }
   },
   computed: {
     sanitizedContent() {

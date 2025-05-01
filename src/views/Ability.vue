@@ -8,7 +8,7 @@
         </section>
       </div>
       <div class="right">
-        <img class="img" :src="ability?.image.content" :alt="ability?.image.name">
+        <img class="img" @load="!qualityImageLoaded ? onImageLoaded : $event.preventDefault()" :id="`img-${ability?.id}`" :src="ability?.image.content" :alt="ability?.image.name">
       </div>
     </div>
   </div>
@@ -17,12 +17,29 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import { _AbilityService, Utils } from '../services';
 
 export default defineComponent({
   name: 'Ability',
   props: {
     ability: Object,
     index: Number,
+  },
+  data() {
+    return {
+      qualityImageLoaded: false,
+    }
+  },
+  methods: {
+    async onImageLoaded(): Promise<void> {
+      const qualityImageBuffer = await _AbilityService.fetchImage(this.ability?.id);
+      const imgElement = document.getElementById(`img-${this.ability?.id}`);
+      if (imgElement !== null) {
+        const image = Utils.bufferToImage(qualityImageBuffer, 'png');
+        imgElement.setAttribute('src', image);
+        this.qualityImageLoaded = true;
+      }
+    }
   },
   computed: {
     sanitizedContent() {

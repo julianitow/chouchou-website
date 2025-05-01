@@ -22,6 +22,19 @@ class PresentationService {
       throw err;
     }
   }
+
+  async fetchImage(id: string): Promise<Uint8Array> {
+    const url = `${this.basePath}${this.path}/image?id=${id}`;
+    try {
+      return (
+        await axios.get<Uint8Array>(url, {
+          responseType: 'arraybuffer',
+        })
+      ).data;
+    } catch (err) {
+      throw err;
+    }
+  }
 }
 
 export const _PresentationService = new PresentationService();
