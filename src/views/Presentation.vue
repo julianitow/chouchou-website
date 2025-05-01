@@ -36,7 +36,7 @@ export default {
       this.ready = true;
     },
     async onImageLoaded(): Promise<void> {
-      const qualityImageBuffer = await _PresentationService.fetchImage(this.presentation?.id);
+      const qualityImageBuffer = await _PresentationService.fetchImage(this.presentation?.id ?? '');
       const imgElement = document.getElementById(`img-${this.presentation?.id}`);
       if (imgElement !== null) {
         const image = Utils.bufferToImage(qualityImageBuffer, 'png');
