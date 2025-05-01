@@ -1,4 +1,4 @@
-name: Build and Push Docker Image
+name: Build and Push to Docker Hub and GHCR
 
 on:
   push:
@@ -9,6 +9,9 @@ on:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
 
     steps:
       - name: Checkout code
@@ -20,13 +23,22 @@ jobs:
           DATE=$(date +'%Y%m%d')
           BUILD_NUM=1
           BRANCH="${GITHUB_REF#refs/heads/}"
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"  # lowercase
+          REPO_NAME=$(basename $GITHUB_REPOSITORY)
 
           if [[ "$BRANCH" == "main" ]]; then
-            echo "tags=julianit0w/jager-website:latest,julianit0w/jager-website:MAIN.${DATE}.BUILD.${BUILD_NUM}" >> $GITHUB_OUTPUT
+            TAG1="julianit0w/jager-website:latest"
+            TAG2="julianit0w/jager-website:MAIN.${DATE}.BUILD.${BUILD_NUM}"
+            GHCR_TAG="ghcr.io/${OWNER}/${REPO_NAME}:MAIN.${DATE}.BUILD.${BUILD_NUM}"
           elif [[ "$BRANCH" == fix.* ]]; then
             FIX_NAME="${BRANCH#fix.}"
-            echo "tags=julianit0w/jager-website:DEV.${FIX_NAME}.${DATE}.BUILD.${BUILD_NUM}" >> $GITHUB_OUTPUT
+            TAG1="julianit0w/jager-website:dev.${FIX_NAME}.${DATE}.BUILD.${BUILD_NUM}"
+            GHCR_TAG="ghcr.io/${OWNER}/${REPO_NAME}:dev.${FIX_NAME}.${DATE}.BUILD.${BUILD_NUM}"
+            TAG2=""
           fi
+
+          echo "tags=$TAG1,$TAG2" >> $GITHUB_OUTPUT
+          echo "ghcr_tag=$GHCR_TAG" >> $GITHUB_OUTPUT
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
@@ -34,9 +46,18 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Build and Push Docker image
         uses: docker/build-push-action@v5
         with:
           context: .
           push: true
-          tags: ${{ steps.vars.outputs.tags }}
+          tags: |
+            ${{ steps.vars.outputs.tags }}
+            ${{ steps.vars.outputs.ghcr_tag }}
