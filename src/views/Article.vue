@@ -10,8 +10,8 @@
       <h1 class="article-title">{{ article?.title }}</h1>
       <p class="article-summary">{{ article?.summary }}</p>
       <div class="article-info">
-        <span class="article-author">By {{ article?.author }}</span>
-        <span class="article-date">jj/mm/yyyy</span>
+        <span class="article-author">Par {{ article?.author === 'DEFAULT' ? 'Cyriel Jager' : article?.author }}</span>
+        <span class="article-date"> le {{ parseDate() }} </span>
         <!--<span class="article-date">{{ formattedDate }}</span>-->
       </div>
       <div class="article-keywords">
@@ -137,6 +137,12 @@ export default defineComponent({
     this.setMarginContent();
   },
   methods: {
+    parseDate(): string {
+      if (this.article === undefined) {
+        throw new Error('Article not defined');
+      }
+      return (this.article.createdAt as string).split('T')[0].replace(/-/g, '/');
+    },
     setMarginContent(): void {
       const footer = document.getElementById('footer');
       if (footer !== null) {
