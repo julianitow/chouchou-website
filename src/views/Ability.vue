@@ -8,7 +8,11 @@
         </section>
       </div>
       <div class="right">
-        <img class="img" @load="!qualityImageLoaded ? onImageLoaded : $event.preventDefault()" :id="`img-${ability?.id}`" :src="ability?.image.content" :alt="ability?.image.name">
+        <img 
+        class="img" 
+        @load="qualityImageLoaded === false ? onImageLoaded() : $event.preventDefault()"
+        :id="`img-${ability?.id}`" :src="ability?.image.content" 
+        :alt="ability?.image.name">
       </div>
     </div>
   </div>
