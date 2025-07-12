@@ -24,6 +24,19 @@ class AbilityService {
     }
   }
 
+  async fetchImage(id: string): Promise<Uint8Array> {
+    const url = `${this.basePath}${this.path}/image?id=${id}`;
+    try {
+      return (
+        await axios.get<Uint8Array>(url, {
+          responseType: 'arraybuffer',
+        })
+      ).data;
+    } catch (err) {
+      throw err;
+    }
+  }
+
   async fetch(name: string): Promise<IAbility> {
     const url = `${this.basePath}${this.path}/${name}`;
     try {
