@@ -2,7 +2,12 @@
   <div class="article-container">
     <!-- Header Section -->
     <header v-if="article?.image" class="article-header">
-      <img :src="article.image.content" :alt="article.image.name" class="article-banner" />
+      <img
+      @load="qualityImageLoaded === false ? onImageLoaded() : $event.preventDefault()"
+      :id="`img-${article?.id}`"
+      :src="article.image.content" 
+      :alt="article.image.name"
+      class="article-banner" />
     </header>
 
     <!-- Title and Metadata -->
@@ -126,17 +131,30 @@
 
 <script lang="ts">
 import { defineComponent } from "vue";
+import { _ArticleService, Utils } from "../services";
 
 export default defineComponent({
   props: {
     article: Object,
   },
   data() {
+    return {
+      qualityImageLoaded: false,
+    }
   },
   mounted() {
     this.setMarginContent();
   },
   methods: {
+    async onImageLoaded(): Promise<void> {
+      const qualityImageBuffer = await _ArticleService.fetchImage(this.article?.id);
+      const imgElement = document.getElementById(`img-${this.article?.id}`);
+      if (imgElement !== null) {
+        const image = Utils.bufferToImage(qualityImageBuffer, 'png');
+        imgElement.setAttribute('src', image);
+        this.qualityImageLoaded = true;
+      }
+    },
     parseDate(): string {
       if (this.article === undefined) {
         throw new Error('Article not defined');
