@@ -4,8 +4,8 @@
     <div class="picture"></div>
     <div class="overlay"></div>
     <header class="header">
-      <img src="/assets/logo.svg" alt="Cabinet Jager Logo" class="logo" />
-      <h1 class="title"><span v-if="!isMobile()">Maître Cyriel Jager</span><span v-else>Maître Jager</span></h1>
+      <img src="/assets/logo.svg" alt="Cabinet Vitte Logo" class="logo" />
+      <h1 class="title"><span v-if="!isMobile()">Maître Laurène Vitte</span><span v-else>Maître Laurène Vitte</span></h1>
       <br>
       <p class="subtitle">- AVOCATE AU BARREAU DE PARIS -</p>
       <p class="location">- Pénal • Routier -</p>

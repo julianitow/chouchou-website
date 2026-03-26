@@ -52,6 +52,13 @@ export default defineComponent({
         const image = Utils.bufferToImage(qualityImageBuffer, 'png');
         imgElement.setAttribute('src', image);
       }
+    },
+    setPresentationFromMessage(data: any) {
+      if (isValidPresentation(data)) {
+        this.presentation = data as IPresentation;
+        this.presentation.image.content = Utils.toImage(this.presentation.image);
+        this.ready = true;
+      }
     }
   },
   computed: {
@@ -61,6 +68,9 @@ export default defineComponent({
   },
   mounted() {
     this.fetchPresentation();
+    window.addEventListener('message', (event) => {
+      this.setPresentationFromMessage(event.data);
+    });
   },
 });
 </script>
