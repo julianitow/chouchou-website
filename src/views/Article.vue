@@ -15,7 +15,7 @@
       <h1 class="article-title">{{ article?.title }}</h1>
       <p class="article-summary">{{ article?.summary }}</p>
       <div class="article-info">
-        <span class="article-author">Par {{ article?.author === 'DEFAULT' ? 'Cyriel Jager' : article?.author }}</span>
+        <span class="article-author">Par {{ article?.author === 'DEFAULT' ? 'Laurène Vitte' : article?.author }}</span>
         <span class="article-date"> le {{ parseDate() }} </span>
         <!--<span class="article-date">{{ formattedDate }}</span>-->
       </div>

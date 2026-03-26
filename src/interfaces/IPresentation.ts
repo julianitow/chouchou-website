@@ -7,3 +7,10 @@ export interface IPresentation {
     quote: string;
     image: IFile;
 }
+
+export function isValidPresentation(content: any): boolean {
+    return content.title !== undefined 
+        && content.content !== undefined
+        && content.quote !== undefined
+        && content.image !== undefined;
+}

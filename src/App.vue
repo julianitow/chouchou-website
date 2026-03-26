@@ -5,7 +5,7 @@
     <div id="page-content">
       <div v-if="$route.path !== '/articles'" id="container">
         <Header />
-        <Presentation />
+        <Presentation :previewContent="previewContent"/>
         <Ability v-if="ready" v-for="(ability, index) in abilities" :key="index" :ability="ability" :index="index" />
         <LoadingSpinner v-else-if="!ready" style="margin: auto;" />
         <Contact />
@@ -29,9 +29,6 @@ import Footer from './views/Footer.vue';
 import Presentation from './views/Presentation.vue';
 import Contact from './views/Contact.vue';
 
-
-import { IContent } from './interfaces';
-
 import { _AbilityService, Utils } from './services';
 
 enum KEY { Escape = 'Escape' }
@@ -39,19 +36,14 @@ enum KEY { Escape = 'Escape' }
 export default {
   name: 'App',
   data(): any {
-    const presentation: IContent = {
-      title: 'Presentation',
-      content: 'Content of presentation',
-      image: {
-        name: '',
-        content: '',
-      }
-    };
     return {
-      presentation,
       abilities: [],
       ready: false,
+      previewContent: undefined,
     }
+  },
+  created() {
+    this.checkPreviewState();
   },
   mounted() {
     this.fetchData();
@@ -79,6 +71,12 @@ export default {
       }
       this.ready = true;
     },
+    checkPreviewState(): void {
+      const preview = new URL(window.location.href).searchParams.get('preview');
+      if (preview !== null) {
+        this.previewContent = JSON.parse(preview)
+      }
+    }
   },
   components: {
     Navbar,

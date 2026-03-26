@@ -45,10 +45,10 @@ jobs:
 
           # Définir les tags
           if [[ "$BRANCH" == "main" ]]; then
-            TAGS="julianit0w/jager-website:latest,julianit0w/jager-website:MAIN.${DATE}.BUILD.${BUILD_NUM}"
+            TAGS="julianit0w/chouchou-website:latest,julianit0w/chouchou-website:MAIN.${DATE}.BUILD.${BUILD_NUM}"
             GHCR_TAG="ghcr.io/${OWNER}/${REPO}:MAIN.${DATE}.BUILD.${BUILD_NUM}"
           else
-            TAGS="julianit0w/jager-website:dev.${FIX_NAME}.${DATE}.BUILD.${BUILD_NUM}"
+            TAGS="julianit0w/chouchou-website:dev.${FIX_NAME}.${DATE}.BUILD.${BUILD_NUM}"
             GHCR_TAG="ghcr.io/${OWNER}/${REPO}:dev.${FIX_NAME}.${DATE}.BUILD.${BUILD_NUM}"
           fi
 

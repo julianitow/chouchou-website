@@ -17,11 +17,15 @@
 </template>
 
 <script lang="ts">
-import { IPresentation } from '../interfaces';
+import { defineComponent } from 'vue';
+import { IPresentation, isValidPresentation } from '../interfaces';
 import { _PresentationService, Utils } from '../services';
 
-export default {
+export default defineComponent({
   name: 'LawyerComponent',
+  props: {
+    previewContent: Object,
+  },
   data() {
     let presentation: IPresentation | undefined;
     return {
@@ -31,6 +35,12 @@ export default {
   },
   methods: {
     async fetchPresentation(): Promise<void> {
+      if (
+        (this.previewContent !== undefined)
+        && (isValidPresentation(this.previewContent))
+      ) {
+        this.presentation = this.previewContent as IPresentation;
+      }
       this.presentation = await _PresentationService.fetch();
       this.presentation.image.content = Utils.toImage(this.presentation.image);
       this.ready = true;
@@ -42,6 +52,13 @@ export default {
         const image = Utils.bufferToImage(qualityImageBuffer, 'png');
         imgElement.setAttribute('src', image);
       }
+    },
+    setPresentationFromMessage(data: any) {
+      if (isValidPresentation(data)) {
+        this.presentation = data as IPresentation;
+        this.presentation.image.content = Utils.toImage(this.presentation.image);
+        this.ready = true;
+      }
     }
   },
   computed: {
@@ -51,8 +68,11 @@ export default {
   },
   mounted() {
     this.fetchPresentation();
+    window.addEventListener('message', (event) => {
+      this.setPresentationFromMessage(event.data);
+    });
   },
-}
+});
 </script>
 
 <style scoped>
